@@ -1,0 +1,28 @@
+{
+ "phases": [
+  {
+   "name": "x00_c0_m0",
+   "kind": "idle",
+   "level": 0,
+   "duration_s": 30,
+   "group": "x00_c0_m0",
+   "fixed": true
+  },
+  {
+   "name": "x01_c25_m100",
+   "kind": "mem",
+   "level": 100,
+   "duration_s": 45,
+   "group": "x01_c25_m100",
+   "fixed": true
+  },
+  {
+   "name": "rest_x01",
+   "kind": "idle",
+   "level": 0,
+   "duration_s": 45,
+   "group": "x01_c25_m100",
+   "fixed": true
+  }
+ ]
+}
