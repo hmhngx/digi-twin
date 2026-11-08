@@ -1,0 +1,116 @@
+{
+  "phases": [
+    {
+      "name": "idle_baseline",
+      "kind": "idle",
+      "duration_s": 300,
+      "apps": []
+    },
+    {
+      "name": "A1_alone",
+      "kind": "apps",
+      "duration_s": 300,
+      "apps": [
+        "A1"
+      ]
+    },
+    {
+      "name": "rest_A1",
+      "kind": "idle",
+      "duration_s": 120,
+      "apps": []
+    },
+    {
+      "name": "A2_alone",
+      "kind": "apps",
+      "duration_s": 300,
+      "apps": [
+        "A2"
+      ]
+    },
+    {
+      "name": "rest_A2",
+      "kind": "idle",
+      "duration_s": 120,
+      "apps": []
+    },
+    {
+      "name": "A3_alone",
+      "kind": "apps",
+      "duration_s": 300,
+      "apps": [
+        "A3"
+      ]
+    },
+    {
+      "name": "rest_A3",
+      "kind": "idle",
+      "duration_s": 120,
+      "apps": []
+    },
+    {
+      "name": "A4_alone",
+      "kind": "apps",
+      "duration_s": 300,
+      "apps": [
+        "A4"
+      ]
+    },
+    {
+      "name": "rest_A4",
+      "kind": "idle",
+      "duration_s": 120,
+      "apps": []
+    },
+    {
+      "name": "A1_A2",
+      "kind": "apps",
+      "duration_s": 300,
+      "apps": [
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "name": "A1_A2_A3",
+      "kind": "apps",
+      "duration_s": 300,
+      "apps": [
+        "A1",
+        "A2",
+        "A3"
+      ]
+    },
+    {
+      "name": "A1_A2_A3_A4",
+      "kind": "apps",
+      "duration_s": 300,
+      "apps": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ]
+    },
+    {
+      "name": "rest_after_apps",
+      "kind": "idle",
+      "duration_s": 180,
+      "apps": []
+    },
+    {
+      "name": "full_load",
+      "kind": "apps",
+      "duration_s": 360,
+      "apps": [
+        "burn4"
+      ]
+    },
+    {
+      "name": "final_rest",
+      "kind": "idle",
+      "duration_s": 300,
+      "apps": []
+    }
+  ]
+}

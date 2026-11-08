@@ -1,0 +1,32 @@
+{
+  "apps": {
+    "A1": {
+      "argv": [
+        "<COMMAND_FOR_A1>"
+      ]
+    },
+    "A2": {
+      "argv": [
+        "<COMMAND_FOR_A2>"
+      ]
+    },
+    "A3": {
+      "argv": [
+        "<COMMAND_FOR_A3>"
+      ]
+    },
+    "A4": {
+      "argv": [
+        "<COMMAND_FOR_A4>"
+      ]
+    },
+    "burn4": {
+      "argv": [
+        "python3",
+        "-c",
+        "import os, time\nend = time.monotonic() + 420\ncpus = sorted(os.sched_getaffinity(0))\nkids = []\nfor i in range(4):\n    pid = os.fork()\n    if pid == 0:\n        try:\n            os.sched_setaffinity(0, {cpus[i % len(cpus)]})\n        except OSError:\n            pass\n        while time.monotonic() < end:\n            pass\n        os._exit(0)\n    kids.append(pid)\nfor pid in kids:\n    os.waitpid(pid, 0)\n"
+      ],
+      "mem_estimate_mib": 20
+    }
+  }
+}
