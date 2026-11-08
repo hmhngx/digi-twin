@@ -36,9 +36,13 @@ Nothing in this section starts a load. It only looks, then fixes four commands.
 
 ```bash
 uname -m; head -3 /etc/os-release; free -m; df -h /; vcgencmd measure_temp; vcgencmd get_throttled
+python3 --version
+which setsid
 ```
 
 What you should see: the architecture (`armv7l` or `aarch64` on a Pi 3 B+; **UNVERIFIED** which one this install is), the first three lines of the OS release, memory in MiB, free space on `/`, `temp=<n>'C`, `throttled=0x0`. Seen: `throttled=0x0` and the temperature file as sources in the thermal runbook, section 5.3; the rest is Not tested on this Pi. Write all of it down. Under-voltage bits (`0x1`, `0x10000`) or a nearly full disk are reasons to stop and fix first.
+
+Added with the amendment of 2026-11-08: `python3 --version` prints the Python version (the files are written for Python 3.7 and later; **[UNVERIFIED on this Pi]** which version this install has), and `which setsid` prints a path if `setsid` exists and nothing if not (only the optional test 7.5 needs it; **[UNVERIFIED on this Pi]**).
 
 **2.2 Which candidate programs exist.** A `which` for each program you would like to use; it prints a path for each one that exists and nothing for the others.
 
@@ -166,10 +170,10 @@ What you should see: the prompt `Paste the token:`; paste `<TOKEN>` and press En
 **5.1 Check the hashes on the laptop first** (section 3, block in W3, and `<CONFIG_FILE>`). Only if all are `OK`:
 
 ```powershell
-ssh -o ServerAliveInterval=15 <PI_USER>@<PI_IP> "mkdir -p ~/digi-twin/pi ~/digi-twin/twin"
+ssh -o ServerAliveInterval=15 -o ServerAliveCountMax=40 <PI_USER>@<PI_IP> "mkdir -p ~/digi-twin/pi ~/digi-twin/twin"
 ```
 
-What you should see: the first connection asks you to type `yes` to trust the Pi; then a password prompt or a key login; then the prompt returns with no output. Seen in the bring-up runbook, section 5 (there with the `.local` name). `-o ServerAliveInterval=15` makes the client send a keep-alive every 15 s; it helps a quiet connection survive a hotspot that drops idle connections and lets a dead connection be noticed, it does **not** make a run survive a drop (section 9.4). Use this option in every `ssh` window of the sitting.
+What you should see: the first connection asks you to type `yes` to trust the Pi; then a password prompt or a key login; then the prompt returns with no output. Seen in the bring-up runbook, section 5 (there with the `.local` name). `-o ServerAliveInterval=15` makes the client send a keep-alive every 15 s; it helps a quiet connection survive a hotspot that drops idle connections and lets a dead connection be noticed, it does **not** make a run survive a drop (section 9.4). Use this option in every `ssh` window of the sitting. `-o ServerAliveCountMax=40` (added with the amendment of 2026-11-08) makes it 15 s x 40 = about 10 minutes of silence before the client gives up, where the default of 3 gives about 45 s; it does not help if the hotspot assigns the Pi or the laptop a new address.
 
 ```powershell
 scp pi/run_apps.py pi/apps_schedule_2026-11-08.json <CONFIG_FILE> pi/pi_sender.py <PI_USER>@<PI_IP>:~/digi-twin/pi/
@@ -186,7 +190,7 @@ What you should see: two lines, each ending `100%`. Not tested on this Pi. Nothi
 **5.2 Check the hashes on the Pi.** Open the look window **L**.
 
 ```powershell
-ssh -o ServerAliveInterval=15 <PI_USER>@<PI_IP>
+ssh -o ServerAliveInterval=15 -o ServerAliveCountMax=40 <PI_USER>@<PI_IP>
 ```
 
 What you should see: the Pi's prompt. Seen in the bring-up runbook, section 6.
@@ -312,7 +316,7 @@ python3 pi/run_apps.py --apps apps_rehearsal.json --schedule schedule_rehearsal.
 
 What you should see: no output from the two `cat` lines (with `noclobber`, a file that exists is refused: see 6.3), then a plan of 4 phases, `total 120 s (2.0 min)` and `guard stops everything at 70 C`. Read from the code, not tested on the Pi.
 
-**7.2 Run 1: to the end.** Start the stopwatch when you press Enter in window R (open it first: `ssh -o ServerAliveInterval=15 <PI_USER>@<PI_IP>`, then `cd ~/digi-twin`).
+**7.2 Run 1: to the end.** Start the stopwatch when you press Enter in window R (open it first: `ssh -o ServerAliveInterval=15 -o ServerAliveCountMax=40 <PI_USER>@<PI_IP>`, then `cd ~/digi-twin`).
 
 ```bash
 python3 pi/run_apps.py --apps apps_rehearsal.json --schedule schedule_rehearsal.json --out apps_rehearsal_1.jsonl --max-temp-c 70
@@ -369,6 +373,54 @@ python3 pi/run_apps.py --apps <CONFIG_FILE> --schedule schedule_guard_test.json 
 
 What you should see: after a few seconds `run_apps finished: guard_stop (log apps_rehearsal_3.jsonl)` and exit code 1; the log has a `guard_stop` record with a `reading_c` at or above `<LIMIT>`, `app_stop` with `stopped_by=guard`, no `g_never` phase, `end: guard_stop`; `pgrep -af "run_apps.py|sched_setaffinity"` shows nothing. Read from the code, not tested on the Pi; if the temperature is too slow to rise, press Ctrl+C and skip.
 
+**7.5 OPTIONAL: detached start test (about 10 minutes; not part of the go / no-go).** Added with the amendment of 2026-11-08. Purpose: find out whether the sender and the runner can be started so that they keep running when the `ssh` window is closed. Section 9.4 says that closing the window ends both; that is the plain method, and **it stays the method of the real session unless this test proves the other one** (rule at the end of this subsection). Every statement about the Pi in this subsection is **[UNVERIFIED on this Pi]**: `setsid` (util-linux) is expected to start a command in a new session without a controlling terminal, so the hang-up of a closed window should not reach it; nobody has tried it here.
+
+Do it only after 7.1 to 7.3 passed. It uses the two sleepers of 7.1, a lowered guard, and a rehearsal receiver (section 8 step 2 with `--dry-run` added; its log is a rehearsal log and is never used for a result). The token is typed fresh in window S1 and is not written to any file. A longer schedule keeps the runner going while the window is closed:
+
+```bash
+cat > schedule_detach_test.json <<'EOF'
+{"phases": [{"name": "d_idle", "kind": "idle", "duration_s": 30, "apps": []},
+            {"name": "d_one", "kind": "apps", "duration_s": 180, "apps": ["H1"]}]}
+EOF
+```
+
+What you should see: no output (with `noclobber`, an existing file is refused). **[UNVERIFIED on this Pi]**
+
+In window S1 (`ssh -o ServerAliveInterval=15 -o ServerAliveCountMax=40 <PI_USER>@<PI_IP>`):
+
+```bash
+cd ~/digi-twin
+set -o noclobber
+read -s -p "Paste the token: " PI_SHARED_TOKEN; export PI_SHARED_TOKEN; echo
+setsid python3 pi/pi_sender.py --receiver http://<LAPTOP_IP>:8765 > sender_detach_stdout.log 2> sender_detach_stderr.log < /dev/null &
+setsid python3 pi/run_apps.py --apps apps_rehearsal.json --schedule schedule_detach_test.json --out apps_detach_test.jsonl --max-temp-c 70 > runner_detach_stdout.log 2> runner_detach_stderr.log < /dev/null &
+pgrep -af "pi_sender.py|run_apps.py"
+```
+
+What you should see: the prompt returns at once; `pgrep` lists the sender and the runner with their PIDs. **Write both PIDs down and do not use `$!`**: `setsid` may start the command in a child process and exit, so `$!` can be the PID of a `setsid` that is already gone. On the laptop (W1) a receiver line every 3 s. **[UNVERIFIED on this Pi]**
+
+Now **close the `ssh` window with its close button** (not `exit`), wait 20 s, open a new `ssh -o ServerAliveInterval=15 -o ServerAliveCountMax=40 <PI_USER>@<PI_IP>` window and run:
+
+```bash
+cd ~/digi-twin
+pgrep -af "pi_sender.py|run_apps.py"; python3 check_apps_log.py apps_detach_test.jsonl
+```
+
+What you should see: the same two PIDs still listed; `end: NO END RECORD (still running, or killed)`; and in W1 the lines kept coming while the window was closed. **[UNVERIFIED on this Pi]**
+
+Stop them cleanly, one at a time, with SIGTERM (while the schedule is still running, about 3.5 minutes in all):
+
+```bash
+kill -TERM <RUNNER_PID>
+sleep 5; python3 check_apps_log.py apps_detach_test.jsonl; pgrep -af "sleep 600"
+kill -TERM <SENDER_PID>
+sleep 3; pgrep -af "pi_sender.py|run_apps.py|sleep 600"; echo "pgrep exit $?"
+```
+
+What you should see: for the runner, `end: SIGTERM` in its log, the sleeper stopped, no `sleep 600` line; for the sender, the lines in W1 stop; at the end no process line and `pgrep exit 1`. Two things to know, both **[UNVERIFIED on this Pi]**: (a) a shell may start background commands with SIGINT ignored, and a program that inherits "ignored" does not react to Ctrl+C or `kill -INT` (the runner installs its own SIGINT handler, the sender does not), so a detached process is stopped with SIGTERM and not with SIGINT; (b) the sender has no handler for SIGTERM, so it ends at once **without** its final lines (`ntp check (end)` in `sender_detach_stderr.log` and `done:` in the stdout log).
+
+**Rule: adopt the detached start for the real session ONLY IF all five are true:** (1) after the window was closed and reopened, both PIDs were still listed; (2) W1 showed no gap of more than 9 s between receiver lines; (3) `kill -TERM` ended the runner with `end: SIGTERM` and its sleeper was gone; (4) `kill -TERM` ended the sender and the receiver lines stopped; (5) the last `pgrep` printed nothing. If any one is false or you are not sure, **keep the plain method of section 8** and write down what happened. If you adopt it, write the decision and the PIDs of this test into the session record first, and know the price: the real session's stop order of 9.1 changes to the runner first with `kill -TERM`, the 5 minutes of rest, then the sender with `kill -TERM`, and the sender's `ntp check (end)` line will not exist. Section 9.4 describes the plain method and is not changed.
+
 **Go / no-go.** **Go** only if all of this is true. Otherwise **no-go**: write down what happened, change nothing on the Pi, and take the files and the screen text to the next session of work (the fix is made on the laptop, the files are hashed again, section 3 is redone).
 
 | # | condition | where you read it |
@@ -397,7 +449,7 @@ venv\Scripts\python.exe twin\pi_receiver.py --bind <LAPTOP_IP>
 
 What you should see: `Listening on <LAPTOP_IP>:8765  thing=<namespace>:pi_0  live Ditto PATCH  run log: ...\notes\_pi_runs\receiver_<time>.jsonl`. Write down the run log's file name: it is the receiver log of the session. If Ditto is not reachable, the receiver prints `WARN Ditto PATCH failed` for each sample and keeps logging every sample. Seen in the bring-up runbook, section 5, for the first line.
 
-**Step 3. The sender (window S).** Open an `ssh -o ServerAliveInterval=15 <PI_USER>@<PI_IP>` window S, then:
+**Step 3. The sender (window S).** Open an `ssh -o ServerAliveInterval=15 -o ServerAliveCountMax=40 <PI_USER>@<PI_IP>` window S, then:
 
 ```bash
 cd ~/digi-twin
@@ -434,7 +486,7 @@ sha256sum <CONFIG_FILE> pi/apps_schedule_2026-11-08.json pi/run_apps.py
 
 What you should see: three lines. The first must equal `<CONFIG_SHA256>` from 2.6; write all three into the session record now. Not tested on this Pi. **From here on the config cannot change.**
 
-**Step 6. Start the runner (window R).** Open `ssh -o ServerAliveInterval=15 <PI_USER>@<PI_IP>`, then:
+**Step 6. Start the runner (window R).** Open `ssh -o ServerAliveInterval=15 -o ServerAliveCountMax=40 <PI_USER>@<PI_IP>`, then:
 
 ```bash
 cd ~/digi-twin
