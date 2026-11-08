@@ -1,0 +1,96 @@
+{
+  "model_id": "v0",
+  "status": "FROZEN 2026-11-08, before any application-level session data exists. EXPLORATORY fit on already-analysed data; not validated.",
+  "frozen": true,
+  "rule": "No parameter, grid or rule of v0 changes after the commit that adds this file. Any later model is v1 or higher and must be labelled as fitted after seeing the Monday 2026-11-09 data.",
+  "form": "First-order forced response, CPU only: dT/dt = (T_ss - T) / tau, with T_ss = a + b * cpu_pct. One timescale. Memory and CPU frequency are not inputs.",
+  "prediction": "With a piecewise-constant cpu_utilization held forward from each reading (rules note section 2): T_hat(origin + h) = T(origin) * exp(-h/tau) + a * W + b * Icpu, W = 1 - exp(-h/tau), Icpu = integral over [origin, origin+h] of exp(-(origin+h-s)/tau)/tau * cpu(s) ds (exact, segment by segment; rules note section 5). For a constant load this is T(origin) * exp(-h/tau) + (1 - exp(-h/tau)) * (a + b * cpu_pct).",
+  "a": 52.843074666732754,
+  "b": 0.16035806613933715,
+  "tau_s": 20.0,
+  "d": 0.0,
+  "memory": "not in the model; the results note's gate says 'memory effect not identified'",
+  "a_printed_in_results_note": 52.8431,
+  "b_printed_in_results_note": 0.16036,
+  "tau_printed_in_results_note": 20,
+  "t_ss_at_100pct_cpu_c": 68.87888128066646,
+  "t_ss_at_100pct_cpu_meaning": "plateau of the fast part of the fitted single-timescale model; not a measured steady state; below the 70.908 C the same run reached",
+  "units": {
+    "temperature": "degrees Celsius (cpu_temperature_c)",
+    "cpu_pct": "percent of total CPU capacity (cpu_utilization, 3 s window mean)",
+    "a": "degrees Celsius",
+    "b": "degrees Celsius per percentage point of cpu_utilization",
+    "tau_s": "seconds"
+  },
+  "source_fit": "both folds (M1, CPU only), the in-sample REFERENCE fit of the formula run; analysis.fits.both.M1 in the fit JSON; 2856 pairs",
+  "sources": {
+    "fit_json": {
+      "path": "notes/_formula/fit_run1_2026-11-07.json",
+      "sha256": "3b1549aa49aea72d4c94b0dbe7c74ec1c38e3ce419af93f79e0724c02e04e5e4",
+      "tracked_by_git": false,
+      "note": "git-ignored scratch (notes/_*); the printed digits are in the committed results note section 4"
+    },
+    "results_note": {
+      "path": "notes/PI_FORMULA_RESULTS_2026-11-07.md",
+      "sha256": "8d5af772701e549162317075b763b2365d3f4562c318b43fbb88f05603af487e",
+      "commits": ["8bd6c65", "60c9e47"]
+    },
+    "rules_note": {
+      "path": "notes/PI_FORMULA_RULES_2026-11-07.md",
+      "sha256": "589afb8c2da073d443b7ce16807dd5537cb3a88cfe305a1edf5238901181c5b8",
+      "commit": "a04fee7"
+    },
+    "tool": {
+      "path": "scripts/fit_pi_thermal_formula.py",
+      "sha256": "9b425a717b2b4f91805b4d2ab4e237d30c315c007abe1fd415e38fcd0e05fee7",
+      "commit": "6f519c1"
+    },
+    "tool_tests": {
+      "path": "tests/test_fit_pi_thermal_formula.py",
+      "sha256": "c703f9be1258e952d150f8a0882c730f81ad718c85116aa33ef6b620db7c91a2",
+      "commit": "6f519c1"
+    },
+    "receiver_log": {
+      "path": "notes/_pi_runs/receiver_20261030T051323Z.jsonl",
+      "sha256": "80542581cbc3ff3f621c8df9861c24d6a213cab699f1304fd23da077989e4104",
+      "tracked_by_git": false
+    },
+    "stimulus_log": {
+      "path": "notes/_pi_runs/stimulus_pred1.jsonl",
+      "sha256": "feaea8fbe9d2805e4b57121eeb40db73ecfb6d09ec8afeb403ca301ae3278386",
+      "tracked_by_git": false
+    }
+  },
+  "envelope": {
+    "meaning": "The range of the data the fit saw. A model statement outside it is an extrapolation.",
+    "temperature_c": {
+      "min": 47.774,
+      "max": 70.908,
+      "never_reached": 75.0,
+      "source": "results note section 2 (anchor Z1) and fit JSON anchors"
+    },
+    "cpu_hold_means_pct": {
+      "repeat_1": {"cpu25": 24.981, "cpu50": 49.505, "cpu75": 74.052, "cpu100": 98.462},
+      "repeat_2": {"cpu25": 24.608, "cpu50": 48.599, "cpu75": 72.73, "cpu100": 96.731},
+      "meaning": "measured mean cpu_utilization inside the four 90 s CPU holds of each repeat; the loads the fit was tested on were these four levels, each held 90 s",
+      "source": "results note section 2 (anchor Z3)"
+    },
+    "memory_median_pct": {
+      "R1": 22.25,
+      "R2": 22.37,
+      "both": 22.36,
+      "source": "fit JSON analysis.memory_median_pct (training-fold median of memory_utilization; memory is not a v0 input)"
+    },
+    "raw_reading_ranges": {
+      "cpu_utilization_pct": {"min": 0.0, "max": 100.0, "readings": 761},
+      "memory_utilization_pct": {"min": 20.54, "max": 57.15, "readings": 762},
+      "meaning": "single readings over the whole receiver log; cpu_utilization has no value on the first sample. Inside the two folds the memory range was 22.14 to 57.15.",
+      "derived_by": "scripts/fit_pi_thermal_formula.py load_data() imported read-only on the two logs above; min and max of the returned cpu and mem readings (DERIVED, 2026-11-08; not in the fit JSON or a committed note)"
+    },
+    "cpu_and_memory_together": "never; CPU and memory holds ran separately, so joint behaviour is outside the envelope",
+    "cpu_frequency": "not modelled; readings at or above 60 C were mostly at 1400000 kHz (139 of 151; results note section 9)",
+    "hold_length_s": 90,
+    "longer_holds": "unobserved; the 100% holds were still rising at their end (results note section 12)"
+  },
+  "created": "2026-11-08"
+}
