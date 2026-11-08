@@ -1,0 +1,38 @@
+{
+  "name": "PI_ASK_COVERAGE_2026-11-08",
+  "created": "2026-11-08",
+  "status": "Describes the range of the data that frozen model v0 was fitted on. scripts/ask_pi_twin.py reads it to decide when it must say CANNOT TELL (rules b and c of its module text). It is not a model, it changes nothing in notes/PI_MODEL_V0_FROZEN_2026-11-08.json, and it says nothing about what the Pi will or will not do.",
+  "cpu_level_pct": 75,
+  "max_observed_temperature_c": {
+    "value": 70.908,
+    "never_reached_c": 75.0,
+    "source": "notes/PI_MODEL_V0_FROZEN_2026-11-08.json, envelope.temperature_c.max (the same number as results note notes/PI_FORMULA_RESULTS_2026-11-07.md section 2, anchor Z1)",
+    "frozen_json_sha256": "d0e9890dd93e8a3d2a839e17349589bbef30bcc663d4d2534639e54578f200ce",
+    "run": "run 1, 30 Oct 2026, receiver_20261030T051323Z.jsonl",
+    "extension": "Part-B (application-level session) maxima may be added at run time with --coverage-extra; they can only widen this value."
+  },
+  "longest_hold_ge_75pct_cpu_s": {
+    "value": 90,
+    "meaning": "the longest time the CPU stimulus was held at its 75 % or 100 % level in run 1; a longer hold at that load was never observed",
+    "phases": ["cpu75_r1", "cpu100_r1", "cpu75_r2", "cpu100_r2"],
+    "planned_duration_s_each": 90,
+    "wall_seconds_phase_start_to_phase_end": {"cpu75_r1": 90.0, "cpu100_r1": 90.0, "cpu75_r2": 90.0, "cpu100_r2": 90.001},
+    "measured_mean_cpu_utilization_pct": {"note": "from the frozen JSON envelope.cpu_hold_means_pct: the 75 % holds measured 74.052 and 72.73, the 100 % holds 98.462 and 96.731; the spec of the tool names the cpu75 and cpu100 holds, so all four are used",
+                                         "repeat_1": {"cpu75": 74.052, "cpu100": 98.462}, "repeat_2": {"cpu75": 72.73, "cpu100": 96.731}},
+    "source": "notes/_pi_runs/stimulus_pred1.jsonl (git-ignored scratch)",
+    "source_sha256": "feaea8fbe9d2805e4b57121eeb40db73ecfb6d09ec8afeb403ca301ae3278386",
+    "derived_by": "DERIVED 2026-11-08: for each phase of kind cpu with level 75 or 100, duration_s of its phase_start record and (t_epoch_ms of phase_end minus t_epoch_ms of phase_start) / 1000; the maximum of the planned durations is 90, of the wall times 90.001",
+    "also_in": "notes/PI_MODEL_V0_FROZEN_2026-11-08.json envelope.hold_length_s = 90 (results note sections 5 and 12)"
+  },
+  "sensor_step_c": {
+    "value": 0.538,
+    "source": "notes/PI_FORMULA_RESULTS_2026-11-07.md section 12"
+  },
+  "pi_total_ram_reference": {
+    "memtotal_kib": 926764,
+    "mib": 905.04296875,
+    "source": "notes/PI_TELEMETRY_SPEC_2026-10-11.md line 34 (capture of 2026-10-11 from the Pi itself); also in notes/_pi_runs/reference_session1.jsonl",
+    "not_in": "the receiver log and the stimulus log of run 1 hold no total-RAM field (searched 2026-11-08)",
+    "note": "for the operator only: scripts/ask_pi_twin.py does not read this block; its --total-mib is required"
+  }
+}
