@@ -1,0 +1,29 @@
+{
+  "name": "PI_APPS_COVERAGE_EXTRA_2026-11-09",
+  "created": "2026-11-10",
+  "status": "OBSERVED RANGE ONLY. These two numbers are the highest temperature reading and the longest hold at >= 75 % CPU that occurred in the application-level Pi session of Monday 2026-11-09 (second attempt). They are for scripts/ask_pi_twin.py --coverage-extra, which can only widen the default coverage file notes/PI_ASK_COVERAGE_2026-11-08.json. Observed is not validated: frozen model v0 was fitted on run 1 only (highest temperature 70.908 C) and was not fitted on this session. How well v0 predicts in this range is NOT judged here; see the scorer report notes/PI_APPS_SESSION_SCORE_2026-11-09.json (sections scoring and descriptive_checks).",
+  "max_observed_temperature_c": 77.902,
+  "longest_hold_ge_75pct_s": 360,
+  "derivation": {
+    "definitions_taken_from": "scripts/ask_pi_twin.py (load_coverage, module text rules b and c) and notes/PI_ASK_COVERAGE_2026-11-08.json (max_observed_temperature_c = the highest temperature in the data; longest_hold_ge_75pct_cpu_s = planned duration_s and wall time of the phases held at the 75 % or 100 % CPU level, the value being the maximum planned duration)",
+    "max_observed_temperature_c": {
+      "value": 77.902,
+      "how": "maximum of the cpu_temperature_c readings of the receiver log; 1570 samples, seq 0..1569. The same value is the maximum over the readings inside the runner span (first phase_start to end record). One reading has this value (seq 1326).",
+      "default_file_value_c": 70.908
+    },
+    "longest_hold_ge_75pct_s": {
+      "value": 360,
+      "how": "this session has no stimulus level, so the phases at >= 75 % CPU are found from the realised cpu_utilization readings (each a mean over the 3 s before its time). Only two phases hold readings >= 75: A1_A2_A3_A4 (99 consecutive readings from 4.4 s to 298.4 s after its start, 294.0 s apart first to last; planned 300 s) and full_load (burn4). full_load: planned duration_s 360; phase_start to stop request 360.000 s; phase_start to phase_end 360.101 s; readings 100.0 % from 3.2 s to 357.2 s after the phase start, then 95.09 % at 360.2 s (stamped just after the stop request), 2.1 % at 0.2 s before them: 120 consecutive readings >= 75 % covering 120 x 3 s = 360 s. The value follows the default file's convention (planned duration_s of the longest phase at the level) and agrees with the readings.",
+      "alternative_if_only_first_to_last_reading_inside_the_phase_counts_s": 354.0,
+      "default_file_value_s": 90
+    },
+    "sources": {
+      "receiver_log": "notes/_pi_runs/receiver_20261110T030822Z.jsonl",
+      "receiver_log_sha256": "bee5ec9d6a6ffb2f231151473365ead30a95197f8e04c7e721382f03c20ebdc0",
+      "runner_log": "notes/_pi_runs/apps_session_2.jsonl",
+      "runner_log_sha256": "eec7a6aab6343fc5a978f38d59ff893fb0e16fc645f7672a82e99fe12a10dc95",
+      "both_files_are_git_ignored": true
+    },
+    "caution": "Widening the coverage makes ask_pi_twin.py stop answering CANNOT TELL for temperatures between 70.908 and 77.902 C and for holds up to 360 s. It does not make v0 accurate there."
+  }
+}
