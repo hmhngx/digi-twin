@@ -1,0 +1,61 @@
+{
+  "apps": {
+    "A1": {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-f",
+        "lavfi",
+        "-i",
+        "testsrc2=size=640x360:rate=30",
+        "-t",
+        "100000",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-threads",
+        "1",
+        "-f",
+        "null",
+        "-"
+      ],
+      "mem_estimate_mib": 100
+    },
+    "A2": {
+      "argv": [
+        "sh",
+        "-c",
+        "exec xz -6 -T1 -c < /dev/urandom > /dev/null"
+      ],
+      "mem_estimate_mib": 120
+    },
+    "A3": {
+      "argv": [
+        "python3",
+        "-c",
+        "import time\nb = bytearray(150 * 1024 * 1024)\nwhile True:\n    for i in range(0, len(b), 4096):\n        b[i] = 1\n    time.sleep(1)\n"
+      ],
+      "mem_estimate_mib": 150
+    },
+    "A4": {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib\nd = b'x' * 65536\nwhile True:\n    hashlib.sha256(d).digest()\n"
+      ],
+      "mem_estimate_mib": 20
+    },
+    "burn4": {
+      "argv": [
+        "python3",
+        "-c",
+        "import os, time\nend = time.monotonic() + 420\ncpus = sorted(os.sched_getaffinity(0))\nkids = []\nfor i in range(4):\n    pid = os.fork()\n    if pid == 0:\n        try:\n            os.sched_setaffinity(0, {cpus[i % len(cpus)]})\n        except OSError:\n            pass\n        while time.monotonic() < end:\n            pass\n        os._exit(0)\n    kids.append(pid)\nfor pid in kids:\n    os.waitpid(pid, 0)\n"
+      ],
+      "mem_estimate_mib": 20
+    }
+  }
+}
