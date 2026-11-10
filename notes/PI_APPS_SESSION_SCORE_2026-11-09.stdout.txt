@@ -1,0 +1,99 @@
+EXPLORATORY. Frozen model v0 is scored as it is and is NOT VALIDATED. v0 is given the CPU load that actually happened (a what-if with known load, not a forecast); hold-last is not. Nothing is fitted. Nothing here says the Pi will or will not overheat.
+frozen model JSON sha256 d0e9890dd93e8a3d2a839e17349589bbef30bcc663d4d2534639e54578f200ce, expected d0e9890dd93e8a3d2a839e17349589bbef30bcc663d4d2534639e54578f200ce: MATCH
+fit tool sha256 9b425a717b2b4f91805b4d2ab4e237d30c315c007abe1fd415e38fcd0e05fee7, expected 9b425a717b2b4f91805b4d2ab4e237d30c315c007abe1fd415e38fcd0e05fee7: MATCH
+input receiver   receiver_20261110T030822Z.jsonl              sha256 before bee5ec9d6a6ffb2f231151473365ead30a95197f8e04c7e721382f03c20ebdc0 after bee5ec9d6a6ffb2f231151473365ead30a95197f8e04c7e721382f03c20ebdc0 unchanged
+input runlog     apps_session_2.jsonl                         sha256 before eec7a6aab6343fc5a978f38d59ff893fb0e16fc645f7672a82e99fe12a10dc95 after eec7a6aab6343fc5a978f38d59ff893fb0e16fc645f7672a82e99fe12a10dc95 unchanged
+input model      PI_MODEL_V0_FROZEN_2026-11-08.json           sha256 before d0e9890dd93e8a3d2a839e17349589bbef30bcc663d4d2534639e54578f200ce after d0e9890dd93e8a3d2a839e17349589bbef30bcc663d4d2534639e54578f200ce unchanged
+input apps_config apps_config_2026-11-09.json                  sha256 before 8c87de7732c3b946390af58c29659d264d16f4dfc085e46d495252b1b3cb3509 after 8c87de7732c3b946390af58c29659d264d16f4dfc085e46d495252b1b3cb3509 unchanged
+input schedule   apps_schedule_2026-11-08.json                sha256 before 12981b5373082638aced7cc3589f21436371747f235ef973e6fd6e6dd06901b0 after 12981b5373082638aced7cc3589f21436371747f235ef973e6fd6e6dd06901b0 unchanged
+model v0: a 52.843074666732754 b 0.16035806613933715 tau 20.0 s (frozen JSON sha256 matched FROZEN_MODEL_SHA256; nothing fitted)
+
+== RECEIVER (rules section 7) ==
+samples 1570; seq 0..1569 contiguous True (gaps 0, missing by gaps 0, session changes 0); missed field sum 0
+ditto {"failed": 1, "ok": 1569}; first/last temperature measured_at_ms 1794280257423 / 1794285027925; unparseable lines none
+
+== RUNNER ==
+start True end True end.reason completed; started phases without phase_end: none
+  app_stop phase=A1_alone app=A1 duration
+  app_stop phase=A2_alone app=A2 duration
+  app_stop phase=A3_alone app=A3 duration
+  app_stop phase=A4_alone app=A4 duration
+  app_stop phase=A1_A2 app=A1 duration
+  app_stop phase=A1_A2 app=A2 duration
+  app_stop phase=A1_A2_A3 app=A1 duration
+  app_stop phase=A1_A2_A3 app=A2 duration
+  app_stop phase=A1_A2_A3 app=A3 duration
+  app_stop phase=A1_A2_A3_A4 app=A1 duration
+  app_stop phase=A1_A2_A3_A4 app=A2 duration
+  app_stop phase=A1_A2_A3_A4 app=A3 duration
+  app_stop phase=A1_A2_A3_A4 app=A4 duration
+  app_stop phase=full_load app=burn4 duration
+provenance: apps_sha256 MATCH; schedule_sha256 MATCH
+guard tripped: False; phases not run: none; partial session: False
+idle_baseline temperature range: 48.312 to 49.926 (n 100)
+single/multi-app phases with higher mean cpu than the baseline: all
+
+== PHASES (readings from 60 s after the start to the stop request; temperature C) ==
+  idle_baseline    baseline  level 0/0 completed   start 49.388 end 49.388 min 48.312 max 49.926 mean 49.180 n 80 | cpu 0.20 mem 23.58
+  A1_alone         single    level 1/1 completed   start 49.388 end 59.072 min 56.382 max 60.148 mean 58.689 n 80 | cpu 27.63 mem 28.32
+  rest_A1          rest      level 0/0 completed   start 59.072 end 52.078 min 52.078 max 53.692 mean 52.616 n 20 | cpu 0.17 mem 23.55
+  A2_alone         single    level 1/1 completed   start 52.078 end 59.072 min 56.920 max 60.148 mean 58.722 n 80 | cpu 25.33 mem 34.03
+  rest_A2          rest      level 0/0 completed   start 59.072 end 53.692 min 52.078 max 53.692 mean 53.154 n 20 | cpu 0.15 mem 23.94
+  A3_alone         single    level 1/1 completed   start 53.692 end 52.616 min 51.540 max 54.230 mean 53.127 n 80 | cpu 1.09 mem 40.66
+  rest_A3          rest      level 0/0 completed   start 52.616 end 51.540 min 50.464 max 51.540 mean 51.002 n 20 | cpu 0.17 mem 23.22
+  A4_alone         single    level 1/1 completed   start 51.540 end 60.148 min 59.072 max 60.686 mean 59.987 n 80 | cpu 25.23 mem 23.31
+  rest_A4          rest      level 0/0 completed   start 59.072 end 54.768 min 52.616 max 53.692 mean 53.262 n 20 | cpu 0.19 mem 22.94
+  A1_A2            multi     level 2/2 completed   start 54.768 end 62.300 min 60.148 max 63.376 mean 61.849 n 80 | cpu 52.78 mem 37.53
+  A1_A2_A3         multi     level 3/3 completed   start 62.300 end 63.914 min 62.300 max 64.452 mean 63.497 n 80 | cpu 53.57 mem 54.66
+  A1_A2_A3_A4      multi     level 4/4 completed   start 64.452 end 70.908 min 69.294 max 73.598 mean 71.675 n 80 | cpu 78.43 mem 55.06
+  rest_after_apps  rest      level 0/0 completed   start 70.908 end 55.844 min 55.844 max 59.610 mean 57.229 n 40 | cpu 0.18 mem 23.08
+  full_load        full_load level 1/1 completed   start 55.844 end 76.826 min 69.832 max 77.902 mean 74.572 n 100 | cpu 100.00 mem 23.29
+  final_rest       rest      level 0/0 completed   start 76.826 end 53.692 min 54.230 max 61.224 mean 57.054 n 80 | cpu 0.21 mem 22.81
+
+== FOOTPRINTS (mean over the app phase minus mean over the idle_baseline, both from 60 s; percentage points) ==
+  A1     A1_alone       cpu_pp 27.431 (app mean 27.631 sd 0.170 n 80; base mean 0.200 sd 0.213 n 80)  mem_pp 4.735 (app mean 28.319 sd 0.051; base mean 23.583 sd 0.068)
+  A2     A2_alone       cpu_pp 25.132 (app mean 25.332 sd 0.068 n 80; base mean 0.200 sd 0.213 n 80)  mem_pp 10.451 (app mean 34.034 sd 0.020; base mean 23.583 sd 0.068)
+  A3     A3_alone       cpu_pp 0.893 (app mean 1.094 sd 0.299 n 80; base mean 0.200 sd 0.213 n 80)  mem_pp 17.076 (app mean 40.659 sd 0.162; base mean 23.583 sd 0.068)
+  A4     A4_alone       cpu_pp 25.027 (app mean 25.228 sd 0.071 n 80; base mean 0.200 sd 0.213 n 80)  mem_pp -0.276 (app mean 23.307 sd 0.124; base mean 23.583 sd 0.068)
+  burn4  full_load      cpu_pp 99.800 (app mean 100.000 sd 0.000 n 100; base mean 0.200 sd 0.213 n 80)  mem_pp -0.289 (app mean 23.294 sd 0.013; base mean 23.583 sd 0.068)
+
+== SCORING OF v0: WHOLE SESSION ==
+  pairs 6591 (skipped {"no_target": 0, "target_outside_fold": 255, "no_load": 0}). gap = MAE(hold-last) - MAE(v0); better only if gap > 0.54 C
+  h= 15 n  1136  v0 MAE 1.487 bias -1.315 | hold MAE 0.729 bias -0.005 | gap -0.758 -> no difference claimed
+  h= 30 n  1131  v0 MAE 2.129 bias -1.944 | hold MAE 1.216 bias -0.003 | gap -0.914 -> no difference claimed
+  h= 60 n  1121  v0 MAE 2.582 bias -2.399 | hold MAE 2.222 bias 0.009 | gap -0.360 -> no difference claimed
+  h=120 n  1101  v0 MAE 2.740 bias -2.559 | hold MAE 4.056 bias 0.035 | gap 1.316 -> better than hold-last
+  h=240 n  1061  v0 MAE 2.787 bias -2.600 | hold MAE 6.257 bias 0.044 | gap 3.470 -> better than hold-last
+  h=300 n  1041  v0 MAE 2.797 bias -2.607 | hold MAE 6.611 bias -0.064 | gap 3.814 -> better than hold-last
+
+== SCORING OF v0: FULL LOAD AND FINAL REST ==
+  pairs 1065 (skipped {"no_target": 0, "target_outside_fold": 255, "no_load": 0}). gap = MAE(hold-last) - MAE(v0); better only if gap > 0.54 C
+  h= 15 n   215  v0 MAE 2.611 bias -2.588 | hold MAE 0.978 bias 0.173 | gap -1.633 -> no difference claimed
+  h= 30 n   210  v0 MAE 3.859 bias -3.859 | hold MAE 1.686 bias 0.461 | gap -2.173 -> no difference claimed
+  h= 60 n   200  v0 MAE 4.867 bias -4.867 | hold MAE 3.196 bias 1.200 | gap -1.671 -> no difference claimed
+  h=120 n   180  v0 MAE 5.349 bias -5.349 | hold MAE 6.244 bias 3.076 | gap 0.895 -> better than hold-last
+  h=240 n   140  v0 MAE 5.348 bias -5.348 | hold MAE 12.508 bias 8.404 | gap 7.160 -> better than hold-last
+  h=300 n   120  v0 MAE 5.081 bias -5.081 | hold MAE 15.046 bias 11.576 | gap 9.965 -> better than hold-last
+
+== DESCRIPTIVE CHECKS (no decision rule) ==
+E1: v0 signed bias on whole-session pairs with target > 69.0 C: n 1182, bias -5.119
+E3: readings above 70.908 C in the session: 146; session maximum 77.902 C
+sensor step 0.538 C: a difference smaller than one step is not a difference.
+
+READINGS TAKEN WHERE THE RULES WERE SILENT:
+  [section 4] Standard deviation: the SAMPLE standard deviation (n-1) of the readings, statistics.stdev; None for fewer than 2 readings.
+  [section 4] Footprints are computed for every phase that lists exactly one app, so also for burn4 in full_load (reported with role full_load); the rules name only A1 to A4 explicitly.
+  [section 4] A single-app phase that was cut short (status interrupted: guard or signal) gets a footprint over its shortened interval, flagged with phase_status; an empty interval gives no footprint.
+  [section 4] A phase with no phase_end has no phase end, so its interval statistics and 'reading nearest the phase end' are not computed.
+  [section 4] Levels: the level of a phase is len(apps_started) of its phase_end (apps that ran); rests after single apps are not levels.
+  [section 5] Margin test: the gap is rounded to 9 decimals before 'strictly greater than 0.54' (float-fuzz guard, as in the fit tool).
+  [section 5] Memory is not a model input; pairs are built with the CPU series standing in for the memory series, so a missing memory reading cannot remove a pair.
+  [section 5] Origins inside idle_baseline are excluded by requiring origin >= stop_requested_t_epoch_ms of its phase_end (an origin exactly at that instant counts). With no idle_baseline phase, or no end record, the pairs are not computed.
+  [section 5] Full-load set: from the phase_start of full_load to the stop_requested time of final_rest; if final_rest never ran (guard trip) it ends at the t_epoch_ms of the end record, the rule 6 span end.
+  [section 5] E1 check: all whole-session pairs with target reading > 69.0 C pooled over the six horizons (and per horizon); the freeze note's 'sustained high-load phases' wording is not applied. E3 counts readings strictly above 70.908 C inside the session span.
+  [section 5] Signed bias is prediction minus actual for v0 and for hold-last.
+  [section 7] 'Missed samples' is given two ways: the sum of the `missed` field and the number implied by gaps in `seq`; 'first and last measured_at_ms' is given for the temperature series and for all features.
+  [section 7] Range of the idle_baseline temperature: over the whole phase [start, stop request]; the section 4 descriptor (from 60 s) is in the phase table.
+  [section 7] The CPU-above-baseline check covers single-app and multi-app phases; full_load is listed too, flagged as outside that set.
+  [section 7] Lines that are not JSON objects are counted and reported, not repaired; a reading whose measured_at_ms does not exceed the previous one of the same feature is skipped and counted.
+  [section 7] Provenance (apps_sha256, schedule_sha256) is checked only if --apps-config is given; the schedule defaults to the committed file.

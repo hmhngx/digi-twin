@@ -1,0 +1,1689 @@
+{
+  "status": "EXPLORATORY. Frozen model v0 is scored as it is and is NOT VALIDATED. v0 is given the CPU load that actually happened (a what-if with known load, not a forecast); hold-last is not. Nothing is fitted. Nothing here says the Pi will or will not overheat.",
+  "interpretations": [
+    {
+      "rules_section": "4",
+      "reading": "Standard deviation: the SAMPLE standard deviation (n-1) of the readings, statistics.stdev; None for fewer than 2 readings."
+    },
+    {
+      "rules_section": "4",
+      "reading": "Footprints are computed for every phase that lists exactly one app, so also for burn4 in full_load (reported with role full_load); the rules name only A1 to A4 explicitly."
+    },
+    {
+      "rules_section": "4",
+      "reading": "A single-app phase that was cut short (status interrupted: guard or signal) gets a footprint over its shortened interval, flagged with phase_status; an empty interval gives no footprint."
+    },
+    {
+      "rules_section": "4",
+      "reading": "A phase with no phase_end has no phase end, so its interval statistics and 'reading nearest the phase end' are not computed."
+    },
+    {
+      "rules_section": "4",
+      "reading": "Levels: the level of a phase is len(apps_started) of its phase_end (apps that ran); rests after single apps are not levels."
+    },
+    {
+      "rules_section": "5",
+      "reading": "Margin test: the gap is rounded to 9 decimals before 'strictly greater than 0.54' (float-fuzz guard, as in the fit tool)."
+    },
+    {
+      "rules_section": "5",
+      "reading": "Memory is not a model input; pairs are built with the CPU series standing in for the memory series, so a missing memory reading cannot remove a pair."
+    },
+    {
+      "rules_section": "5",
+      "reading": "Origins inside idle_baseline are excluded by requiring origin >= stop_requested_t_epoch_ms of its phase_end (an origin exactly at that instant counts). With no idle_baseline phase, or no end record, the pairs are not computed."
+    },
+    {
+      "rules_section": "5",
+      "reading": "Full-load set: from the phase_start of full_load to the stop_requested time of final_rest; if final_rest never ran (guard trip) it ends at the t_epoch_ms of the end record, the rule 6 span end."
+    },
+    {
+      "rules_section": "5",
+      "reading": "E1 check: all whole-session pairs with target reading > 69.0 C pooled over the six horizons (and per horizon); the freeze note's 'sustained high-load phases' wording is not applied. E3 counts readings strictly above 70.908 C inside the session span."
+    },
+    {
+      "rules_section": "5",
+      "reading": "Signed bias is prediction minus actual for v0 and for hold-last."
+    },
+    {
+      "rules_section": "7",
+      "reading": "'Missed samples' is given two ways: the sum of the `missed` field and the number implied by gaps in `seq`; 'first and last measured_at_ms' is given for the temperature series and for all features."
+    },
+    {
+      "rules_section": "7",
+      "reading": "Range of the idle_baseline temperature: over the whole phase [start, stop request]; the section 4 descriptor (from 60 s) is in the phase table."
+    },
+    {
+      "rules_section": "7",
+      "reading": "The CPU-above-baseline check covers single-app and multi-app phases; full_load is listed too, flagged as outside that set."
+    },
+    {
+      "rules_section": "7",
+      "reading": "Lines that are not JSON objects are counted and reported, not repaired; a reading whose measured_at_ms does not exceed the previous one of the same feature is skipped and counted."
+    },
+    {
+      "rules_section": "7",
+      "reading": "Provenance (apps_sha256, schedule_sha256) is checked only if --apps-config is given; the schedule defaults to the committed file."
+    }
+  ],
+  "receiver_anchors": {
+    "record_type_counts": {
+      "start": 1,
+      "sample": 1570,
+      "probe_served": 84
+    },
+    "unparseable_lines": [],
+    "n_samples": 1570,
+    "seq_first": 0,
+    "seq_last": 1569,
+    "seq_contiguous": true,
+    "seq_gaps": 0,
+    "seq_missing_by_gaps": 0,
+    "seq_non_monotonic": 0,
+    "session_changes": 0,
+    "missed_field_sum": 0,
+    "distinct_session_ids": 1,
+    "ditto_counts": {
+      "ok": 1569,
+      "failed": 1
+    },
+    "status_counts": {
+      "applied": 1570
+    },
+    "samples_with_ntp_synchronized_false": 0,
+    "temperature_first_measured_at_ms": 1794280257423,
+    "temperature_last_measured_at_ms": 1794285027925,
+    "all_features_first_measured_at_ms": 1794280257423,
+    "all_features_last_measured_at_ms": 1794285027925,
+    "readings": {
+      "cpu_temperature_c": 1570,
+      "cpu_utilization": 1569,
+      "memory_utilization": 1570
+    },
+    "absent": {
+      "cpu_temperature_c": 0,
+      "cpu_utilization": 1,
+      "memory_utilization": 0
+    },
+    "unusable": {
+      "cpu_temperature_c": 0,
+      "cpu_utilization": 0,
+      "memory_utilization": 0
+    },
+    "skipped_non_increasing": {
+      "cpu_temperature_c": 0,
+      "cpu_utilization": 0,
+      "memory_utilization": 0
+    }
+  },
+  "runner_anchors": {
+    "has_start": true,
+    "has_end": true,
+    "end_reason": "completed",
+    "end_status": "completed",
+    "phases_completed_field": 15,
+    "phases_started": [
+      "idle_baseline",
+      "A1_alone",
+      "rest_A1",
+      "A2_alone",
+      "rest_A2",
+      "A3_alone",
+      "rest_A3",
+      "A4_alone",
+      "rest_A4",
+      "A1_A2",
+      "A1_A2_A3",
+      "A1_A2_A3_A4",
+      "rest_after_apps",
+      "full_load",
+      "final_rest"
+    ],
+    "started_phases_without_phase_end": [],
+    "app_skipped": [],
+    "app_stop": [
+      {
+        "type": "app_stop",
+        "phase": "A1_alone",
+        "name": "A1",
+        "returncode": 255,
+        "stopped_by": "duration",
+        "t_epoch_ms": 1794281473994
+      },
+      {
+        "type": "app_stop",
+        "phase": "A2_alone",
+        "name": "A2",
+        "returncode": -15,
+        "stopped_by": "duration",
+        "t_epoch_ms": 1794281894111
+      },
+      {
+        "type": "app_stop",
+        "phase": "A3_alone",
+        "name": "A3",
+        "returncode": -15,
+        "stopped_by": "duration",
+        "t_epoch_ms": 1794282314231
+      },
+      {
+        "type": "app_stop",
+        "phase": "A4_alone",
+        "name": "A4",
+        "returncode": -15,
+        "stopped_by": "duration",
+        "t_epoch_ms": 1794282734349
+      },
+      {
+        "type": "app_stop",
+        "phase": "A1_A2",
+        "name": "A1",
+        "returncode": 255,
+        "stopped_by": "duration",
+        "t_epoch_ms": 1794283155768
+      },
+      {
+        "type": "app_stop",
+        "phase": "A1_A2",
+        "name": "A2",
+        "returncode": -15,
+        "stopped_by": "duration",
+        "t_epoch_ms": 1794283155768
+      },
+      {
+        "type": "app_stop",
+        "phase": "A1_A2_A3",
+        "name": "A1",
+        "returncode": 255,
+        "stopped_by": "duration",
+        "t_epoch_ms": 1794283457385
+      },
+      {
+        "type": "app_stop",
+        "phase": "A1_A2_A3",
+        "name": "A2",
+        "returncode": -15,
+        "stopped_by": "duration",
+        "t_epoch_ms": 1794283457385
+      },
+      {
+        "type": "app_stop",
+        "phase": "A1_A2_A3",
+        "name": "A3",
+        "returncode": -15,
+        "stopped_by": "duration",
+        "t_epoch_ms": 1794283457385
+      },
+      {
+        "type": "app_stop",
+        "phase": "A1_A2_A3_A4",
+        "name": "A1",
+        "returncode": 255,
+        "stopped_by": "duration",
+        "t_epoch_ms": 1794283758597
+      },
+      {
+        "type": "app_stop",
+        "phase": "A1_A2_A3_A4",
+        "name": "A2",
+        "returncode": -15,
+        "stopped_by": "duration",
+        "t_epoch_ms": 1794283758598
+      },
+      {
+        "type": "app_stop",
+        "phase": "A1_A2_A3_A4",
+        "name": "A3",
+        "returncode": -15,
+        "stopped_by": "duration",
+        "t_epoch_ms": 1794283758598
+      },
+      {
+        "type": "app_stop",
+        "phase": "A1_A2_A3_A4",
+        "name": "A4",
+        "returncode": -15,
+        "stopped_by": "duration",
+        "t_epoch_ms": 1794283758598
+      },
+      {
+        "type": "app_stop",
+        "phase": "full_load",
+        "name": "burn4",
+        "returncode": -15,
+        "stopped_by": "duration",
+        "t_epoch_ms": 1794284298720
+      }
+    ],
+    "warnings": [],
+    "unparseable_lines": [],
+    "anomalies": []
+  },
+  "provenance": {
+    "apps_sha256_in_runner_start": "8c87de7732c3b946390af58c29659d264d16f4dfc085e46d495252b1b3cb3509",
+    "apps_config_sha256": "8c87de7732c3b946390af58c29659d264d16f4dfc085e46d495252b1b3cb3509",
+    "apps_match": true,
+    "schedule_sha256_in_runner_start": "12981b5373082638aced7cc3589f21436371747f235ef973e6fd6e6dd06901b0",
+    "schedule_file_sha256": "12981b5373082638aced7cc3589f21436371747f235ef973e6fd6e6dd06901b0",
+    "schedule_match": true,
+    "apps_config_given": true,
+    "note": "apps_match is None when --apps-config was not given (not checked)"
+  },
+  "idle_baseline_temperature": {
+    "whole_phase": {
+      "n": 100,
+      "min": 48.312,
+      "max": 49.926
+    },
+    "from_60s": {
+      "n": 80,
+      "mean": 49.179525,
+      "sd": 0.4236540556406365,
+      "min": 48.312,
+      "max": 49.926
+    }
+  },
+  "cpu_vs_baseline": {
+    "rows": [
+      {
+        "phase": "A1_alone",
+        "role": "single",
+        "in_rules_set": true,
+        "mean_cpu": 27.631,
+        "baseline_mean_cpu": 0.20024999999999998,
+        "higher_than_baseline": true
+      },
+      {
+        "phase": "A2_alone",
+        "role": "single",
+        "in_rules_set": true,
+        "mean_cpu": 25.331875,
+        "baseline_mean_cpu": 0.20024999999999998,
+        "higher_than_baseline": true
+      },
+      {
+        "phase": "A3_alone",
+        "role": "single",
+        "in_rules_set": true,
+        "mean_cpu": 1.09375,
+        "baseline_mean_cpu": 0.20024999999999998,
+        "higher_than_baseline": true
+      },
+      {
+        "phase": "A4_alone",
+        "role": "single",
+        "in_rules_set": true,
+        "mean_cpu": 25.227625,
+        "baseline_mean_cpu": 0.20024999999999998,
+        "higher_than_baseline": true
+      },
+      {
+        "phase": "A1_A2",
+        "role": "multi",
+        "in_rules_set": true,
+        "mean_cpu": 52.784875,
+        "baseline_mean_cpu": 0.20024999999999998,
+        "higher_than_baseline": true
+      },
+      {
+        "phase": "A1_A2_A3",
+        "role": "multi",
+        "in_rules_set": true,
+        "mean_cpu": 53.571000000000005,
+        "baseline_mean_cpu": 0.20024999999999998,
+        "higher_than_baseline": true
+      },
+      {
+        "phase": "A1_A2_A3_A4",
+        "role": "multi",
+        "in_rules_set": true,
+        "mean_cpu": 78.42524999999999,
+        "baseline_mean_cpu": 0.20024999999999998,
+        "higher_than_baseline": true
+      },
+      {
+        "phase": "full_load",
+        "role": "full_load",
+        "in_rules_set": false,
+        "mean_cpu": 100.0,
+        "baseline_mean_cpu": 0.20024999999999998,
+        "higher_than_baseline": true
+      }
+    ],
+    "all_higher_in_rules_set": true,
+    "not_higher": [],
+    "not_evaluated": []
+  },
+  "guard": {
+    "tripped": false,
+    "guard_stop_records": [],
+    "end_reason": "completed",
+    "phases_not_run": [],
+    "phases_not_completed": [],
+    "partial_session": false,
+    "rule": "rules section 6: scored as it is; no phase re-run; no threshold changed"
+  },
+  "phases": [
+    {
+      "name": "idle_baseline",
+      "role": "baseline",
+      "kind": "idle",
+      "apps_listed": [],
+      "level_listed": 0,
+      "apps_started": [],
+      "apps_skipped": [],
+      "level_ran": 0,
+      "status": "completed",
+      "has_phase_end": true,
+      "start_ms": 1794280872782,
+      "stop_requested_ms": 1794281172782,
+      "duration_s_planned": 300,
+      "interval_from_60s_ms": [
+        1794280932782,
+        1794281172782
+      ],
+      "reading_nearest_start": {
+        "t_ms": 1794280872773,
+        "offset_ms": -9,
+        "value": 49.388
+      },
+      "reading_nearest_end": {
+        "t_ms": 1794281172774,
+        "offset_ms": -8,
+        "value": 49.388
+      },
+      "temperature": {
+        "n": 80,
+        "mean": 49.179525,
+        "sd": 0.4236540556406365,
+        "min": 48.312,
+        "max": 49.926
+      },
+      "cpu_utilization": {
+        "n": 80,
+        "mean": 0.20024999999999998,
+        "sd": 0.21298942149995637,
+        "min": 0.0,
+        "max": 1.93
+      },
+      "memory_utilization": {
+        "n": 80,
+        "mean": 23.583125,
+        "sd": 0.06802072934226097,
+        "min": 23.5,
+        "max": 23.94
+      }
+    },
+    {
+      "name": "A1_alone",
+      "role": "single",
+      "kind": "apps",
+      "apps_listed": [
+        "A1"
+      ],
+      "level_listed": 1,
+      "apps_started": [
+        "A1"
+      ],
+      "apps_skipped": [],
+      "level_ran": 1,
+      "status": "completed",
+      "has_phase_end": true,
+      "start_ms": 1794281172790,
+      "stop_requested_ms": 1794281472791,
+      "duration_s_planned": 300,
+      "interval_from_60s_ms": [
+        1794281232790,
+        1794281472791
+      ],
+      "reading_nearest_start": {
+        "t_ms": 1794281172774,
+        "offset_ms": -16,
+        "value": 49.388
+      },
+      "reading_nearest_end": {
+        "t_ms": 1794281472773,
+        "offset_ms": -18,
+        "value": 59.072
+      },
+      "temperature": {
+        "n": 80,
+        "mean": 58.688675,
+        "sd": 0.9462550807515392,
+        "min": 56.382,
+        "max": 60.148
+      },
+      "cpu_utilization": {
+        "n": 80,
+        "mean": 27.631,
+        "sd": 0.1703503463639832,
+        "min": 27.26,
+        "max": 28.33
+      },
+      "memory_utilization": {
+        "n": 80,
+        "mean": 28.3185,
+        "sd": 0.05086840804181744,
+        "min": 28.23,
+        "max": 28.41
+      }
+    },
+    {
+      "name": "rest_A1",
+      "role": "rest",
+      "kind": "idle",
+      "apps_listed": [],
+      "level_listed": 0,
+      "apps_started": [],
+      "apps_skipped": [],
+      "level_ran": 0,
+      "status": "completed",
+      "has_phase_end": true,
+      "start_ms": 1794281474003,
+      "stop_requested_ms": 1794281594003,
+      "duration_s_planned": 120,
+      "interval_from_60s_ms": [
+        1794281534003,
+        1794281594003
+      ],
+      "reading_nearest_start": {
+        "t_ms": 1794281472773,
+        "offset_ms": -1230,
+        "value": 59.072
+      },
+      "reading_nearest_end": {
+        "t_ms": 1794281592774,
+        "offset_ms": -1229,
+        "value": 52.078
+      },
+      "temperature": {
+        "n": 20,
+        "mean": 52.616,
+        "sd": 0.42755904486059587,
+        "min": 52.078,
+        "max": 53.692
+      },
+      "cpu_utilization": {
+        "n": 20,
+        "mean": 0.17099999999999999,
+        "sd": 0.09781292563384776,
+        "min": 0.08,
+        "max": 0.42
+      },
+      "memory_utilization": {
+        "n": 20,
+        "mean": 23.548,
+        "sd": 0.011516578439249057,
+        "min": 23.54,
+        "max": 23.57
+      }
+    },
+    {
+      "name": "A2_alone",
+      "role": "single",
+      "kind": "apps",
+      "apps_listed": [
+        "A2"
+      ],
+      "level_listed": 1,
+      "apps_started": [
+        "A2"
+      ],
+      "apps_skipped": [],
+      "level_ran": 1,
+      "status": "completed",
+      "has_phase_end": true,
+      "start_ms": 1794281594011,
+      "stop_requested_ms": 1794281894011,
+      "duration_s_planned": 300,
+      "interval_from_60s_ms": [
+        1794281654011,
+        1794281894011
+      ],
+      "reading_nearest_start": {
+        "t_ms": 1794281592774,
+        "offset_ms": -1237,
+        "value": 52.078
+      },
+      "reading_nearest_end": {
+        "t_ms": 1794281892773,
+        "offset_ms": -1238,
+        "value": 59.072
+      },
+      "temperature": {
+        "n": 80,
+        "mean": 58.722300000000004,
+        "sd": 0.5998248773969818,
+        "min": 56.92,
+        "max": 60.148
+      },
+      "cpu_utilization": {
+        "n": 80,
+        "mean": 25.331875,
+        "sd": 0.06821584785615574,
+        "min": 25.19,
+        "max": 25.48
+      },
+      "memory_utilization": {
+        "n": 80,
+        "mean": 34.033625,
+        "sd": 0.02014150887462949,
+        "min": 34.01,
+        "max": 34.08
+      }
+    },
+    {
+      "name": "rest_A2",
+      "role": "rest",
+      "kind": "idle",
+      "apps_listed": [],
+      "level_listed": 0,
+      "apps_started": [],
+      "apps_skipped": [],
+      "level_ran": 0,
+      "status": "completed",
+      "has_phase_end": true,
+      "start_ms": 1794281894123,
+      "stop_requested_ms": 1794282014123,
+      "duration_s_planned": 120,
+      "interval_from_60s_ms": [
+        1794281954123,
+        1794282014123
+      ],
+      "reading_nearest_start": {
+        "t_ms": 1794281892773,
+        "offset_ms": -1350,
+        "value": 59.072
+      },
+      "reading_nearest_end": {
+        "t_ms": 1794282012774,
+        "offset_ms": -1349,
+        "value": 53.692
+      },
+      "temperature": {
+        "n": 20,
+        "mean": 53.153999999999996,
+        "sd": 0.49370265928944873,
+        "min": 52.078,
+        "max": 53.692
+      },
+      "cpu_utilization": {
+        "n": 20,
+        "mean": 0.146,
+        "sd": 0.0724314558011482,
+        "min": 0.0,
+        "max": 0.25
+      },
+      "memory_utilization": {
+        "n": 20,
+        "mean": 23.941,
+        "sd": 0.024899799195977384,
+        "min": 23.9,
+        "max": 23.97
+      }
+    },
+    {
+      "name": "A3_alone",
+      "role": "single",
+      "kind": "apps",
+      "apps_listed": [
+        "A3"
+      ],
+      "level_listed": 1,
+      "apps_started": [
+        "A3"
+      ],
+      "apps_skipped": [],
+      "level_ran": 1,
+      "status": "completed",
+      "has_phase_end": true,
+      "start_ms": 1794282014130,
+      "stop_requested_ms": 1794282314131,
+      "duration_s_planned": 300,
+      "interval_from_60s_ms": [
+        1794282074130,
+        1794282314131
+      ],
+      "reading_nearest_start": {
+        "t_ms": 1794282012774,
+        "offset_ms": -1356,
+        "value": 53.692
+      },
+      "reading_nearest_end": {
+        "t_ms": 1794282312772,
+        "offset_ms": -1359,
+        "value": 52.616
+      },
+      "temperature": {
+        "n": 80,
+        "mean": 53.1271,
+        "sd": 0.4601852021231938,
+        "min": 51.54,
+        "max": 54.23
+      },
+      "cpu_utilization": {
+        "n": 80,
+        "mean": 1.09375,
+        "sd": 0.29935954843717,
+        "min": 0.42,
+        "max": 1.85
+      },
+      "memory_utilization": {
+        "n": 80,
+        "mean": 40.659375,
+        "sd": 0.1617181776651649,
+        "min": 40.51,
+        "max": 41.15
+      }
+    },
+    {
+      "name": "rest_A3",
+      "role": "rest",
+      "kind": "idle",
+      "apps_listed": [],
+      "level_listed": 0,
+      "apps_started": [],
+      "apps_skipped": [],
+      "level_ran": 0,
+      "status": "completed",
+      "has_phase_end": true,
+      "start_ms": 1794282314239,
+      "stop_requested_ms": 1794282434239,
+      "duration_s_planned": 120,
+      "interval_from_60s_ms": [
+        1794282374239,
+        1794282434239
+      ],
+      "reading_nearest_start": {
+        "t_ms": 1794282312772,
+        "offset_ms": -1467,
+        "value": 52.616
+      },
+      "reading_nearest_end": {
+        "t_ms": 1794282432774,
+        "offset_ms": -1465,
+        "value": 51.54
+      },
+      "temperature": {
+        "n": 20,
+        "mean": 51.001999999999995,
+        "sd": 0.4618165505000765,
+        "min": 50.464,
+        "max": 51.54
+      },
+      "cpu_utilization": {
+        "n": 20,
+        "mean": 0.17099999999999999,
+        "sd": 0.07966376710571553,
+        "min": 0.0,
+        "max": 0.25
+      },
+      "memory_utilization": {
+        "n": 20,
+        "mean": 23.221,
+        "sd": 0.019708400559954146,
+        "min": 23.18,
+        "max": 23.26
+      }
+    },
+    {
+      "name": "A4_alone",
+      "role": "single",
+      "kind": "apps",
+      "apps_listed": [
+        "A4"
+      ],
+      "level_listed": 1,
+      "apps_started": [
+        "A4"
+      ],
+      "apps_skipped": [],
+      "level_ran": 1,
+      "status": "completed",
+      "has_phase_end": true,
+      "start_ms": 1794282434248,
+      "stop_requested_ms": 1794282734248,
+      "duration_s_planned": 300,
+      "interval_from_60s_ms": [
+        1794282494248,
+        1794282734248
+      ],
+      "reading_nearest_start": {
+        "t_ms": 1794282432774,
+        "offset_ms": -1474,
+        "value": 51.54
+      },
+      "reading_nearest_end": {
+        "t_ms": 1794282732773,
+        "offset_ms": -1475,
+        "value": 60.148
+      },
+      "temperature": {
+        "n": 80,
+        "mean": 59.986599999999996,
+        "sd": 0.40514243783724885,
+        "min": 59.072,
+        "max": 60.686
+      },
+      "cpu_utilization": {
+        "n": 80,
+        "mean": 25.227625,
+        "sd": 0.07089381880180878,
+        "min": 25.1,
+        "max": 25.61
+      },
+      "memory_utilization": {
+        "n": 80,
+        "mean": 23.307125,
+        "sd": 0.12350568838434563,
+        "min": 23.19,
+        "max": 23.59
+      }
+    },
+    {
+      "name": "rest_A4",
+      "role": "rest",
+      "kind": "idle",
+      "apps_listed": [],
+      "level_listed": 0,
+      "apps_started": [],
+      "apps_skipped": [],
+      "level_ran": 0,
+      "status": "completed",
+      "has_phase_end": true,
+      "start_ms": 1794282734356,
+      "stop_requested_ms": 1794282854356,
+      "duration_s_planned": 120,
+      "interval_from_60s_ms": [
+        1794282794356,
+        1794282854356
+      ],
+      "reading_nearest_start": {
+        "t_ms": 1794282735772,
+        "offset_ms": 1416,
+        "value": 59.072
+      },
+      "reading_nearest_end": {
+        "t_ms": 1794282855773,
+        "offset_ms": 1417,
+        "value": 54.768
+      },
+      "temperature": {
+        "n": 20,
+        "mean": 53.2616,
+        "sd": 0.4812018287579548,
+        "min": 52.616,
+        "max": 53.692
+      },
+      "cpu_utilization": {
+        "n": 20,
+        "mean": 0.193,
+        "sd": 0.0874251559606092,
+        "min": 0.08,
+        "max": 0.42
+      },
+      "memory_utilization": {
+        "n": 20,
+        "mean": 22.94,
+        "sd": 0.0,
+        "min": 22.94,
+        "max": 22.94
+      }
+    },
+    {
+      "name": "A1_A2",
+      "role": "multi",
+      "kind": "apps",
+      "apps_listed": [
+        "A1",
+        "A2"
+      ],
+      "level_listed": 2,
+      "apps_started": [
+        "A1",
+        "A2"
+      ],
+      "apps_skipped": [],
+      "level_ran": 2,
+      "status": "completed",
+      "has_phase_end": true,
+      "start_ms": 1794282854364,
+      "stop_requested_ms": 1794283154364,
+      "duration_s_planned": 300,
+      "interval_from_60s_ms": [
+        1794282914364,
+        1794283154364
+      ],
+      "reading_nearest_start": {
+        "t_ms": 1794282855773,
+        "offset_ms": 1409,
+        "value": 54.768
+      },
+      "reading_nearest_end": {
+        "t_ms": 1794283155773,
+        "offset_ms": 1409,
+        "value": 62.3
+      },
+      "temperature": {
+        "n": 80,
+        "mean": 61.849425,
+        "sd": 0.8050397077241951,
+        "min": 60.148,
+        "max": 63.376
+      },
+      "cpu_utilization": {
+        "n": 80,
+        "mean": 52.784875,
+        "sd": 0.13312213626800393,
+        "min": 52.37,
+        "max": 53.1
+      },
+      "memory_utilization": {
+        "n": 80,
+        "mean": 37.53225,
+        "sd": 0.009274300956289583,
+        "min": 37.51,
+        "max": 37.55
+      }
+    },
+    {
+      "name": "A1_A2_A3",
+      "role": "multi",
+      "kind": "apps",
+      "apps_listed": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "level_listed": 3,
+      "apps_started": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "apps_skipped": [],
+      "level_ran": 3,
+      "status": "completed",
+      "has_phase_end": true,
+      "start_ms": 1794283155780,
+      "stop_requested_ms": 1794283455781,
+      "duration_s_planned": 300,
+      "interval_from_60s_ms": [
+        1794283215780,
+        1794283455781
+      ],
+      "reading_nearest_start": {
+        "t_ms": 1794283155773,
+        "offset_ms": -7,
+        "value": 62.3
+      },
+      "reading_nearest_end": {
+        "t_ms": 1794283455774,
+        "offset_ms": -7,
+        "value": 63.914
+      },
+      "temperature": {
+        "n": 80,
+        "mean": 63.49705,
+        "sd": 0.39204391061219346,
+        "min": 62.3,
+        "max": 64.452
+      },
+      "cpu_utilization": {
+        "n": 80,
+        "mean": 53.571000000000005,
+        "sd": 0.1952187996757366,
+        "min": 53.12,
+        "max": 54.74
+      },
+      "memory_utilization": {
+        "n": 80,
+        "mean": 54.662125,
+        "sd": 0.06495750801948372,
+        "min": 54.51,
+        "max": 54.75
+      }
+    },
+    {
+      "name": "A1_A2_A3_A4",
+      "role": "multi",
+      "kind": "apps",
+      "apps_listed": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "level_listed": 4,
+      "apps_started": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "apps_skipped": [],
+      "level_ran": 4,
+      "status": "completed",
+      "has_phase_end": true,
+      "start_ms": 1794283457393,
+      "stop_requested_ms": 1794283757394,
+      "duration_s_planned": 300,
+      "interval_from_60s_ms": [
+        1794283517393,
+        1794283757394
+      ],
+      "reading_nearest_start": {
+        "t_ms": 1794283458773,
+        "offset_ms": 1380,
+        "value": 64.452
+      },
+      "reading_nearest_end": {
+        "t_ms": 1794283758773,
+        "offset_ms": 1379,
+        "value": 70.908
+      },
+      "temperature": {
+        "n": 80,
+        "mean": 71.67465,
+        "sd": 1.0228449664130224,
+        "min": 69.294,
+        "max": 73.598
+      },
+      "cpu_utilization": {
+        "n": 80,
+        "mean": 78.42524999999999,
+        "sd": 0.19836020808594354,
+        "min": 77.74,
+        "max": 78.74
+      },
+      "memory_utilization": {
+        "n": 80,
+        "mean": 55.058749999999996,
+        "sd": 0.01011015281157714,
+        "min": 55.04,
+        "max": 55.08
+      }
+    },
+    {
+      "name": "rest_after_apps",
+      "role": "rest",
+      "kind": "idle",
+      "apps_listed": [],
+      "level_listed": 0,
+      "apps_started": [],
+      "apps_skipped": [],
+      "level_ran": 0,
+      "status": "completed",
+      "has_phase_end": true,
+      "start_ms": 1794283758606,
+      "stop_requested_ms": 1794283938606,
+      "duration_s_planned": 180,
+      "interval_from_60s_ms": [
+        1794283818606,
+        1794283938606
+      ],
+      "reading_nearest_start": {
+        "t_ms": 1794283758773,
+        "offset_ms": 167,
+        "value": 70.908
+      },
+      "reading_nearest_end": {
+        "t_ms": 1794283938772,
+        "offset_ms": 166,
+        "value": 55.844
+      },
+      "temperature": {
+        "n": 40,
+        "mean": 57.22935,
+        "sd": 1.2477478696250481,
+        "min": 55.844,
+        "max": 59.61
+      },
+      "cpu_utilization": {
+        "n": 40,
+        "mean": 0.18250000000000002,
+        "sd": 0.06327595241358405,
+        "min": 0.08,
+        "max": 0.34
+      },
+      "memory_utilization": {
+        "n": 40,
+        "mean": 23.07775,
+        "sd": 0.017757266479403025,
+        "min": 23.05,
+        "max": 23.1
+      }
+    },
+    {
+      "name": "full_load",
+      "role": "full_load",
+      "kind": "apps",
+      "apps_listed": [
+        "burn4"
+      ],
+      "level_listed": 1,
+      "apps_started": [
+        "burn4"
+      ],
+      "apps_skipped": [],
+      "level_ran": 1,
+      "status": "completed",
+      "has_phase_end": true,
+      "start_ms": 1794283938620,
+      "stop_requested_ms": 1794284298620,
+      "duration_s_planned": 360,
+      "interval_from_60s_ms": [
+        1794283998620,
+        1794284298620
+      ],
+      "reading_nearest_start": {
+        "t_ms": 1794283938772,
+        "offset_ms": 152,
+        "value": 55.844
+      },
+      "reading_nearest_end": {
+        "t_ms": 1794284298772,
+        "offset_ms": 152,
+        "value": 76.826
+      },
+      "temperature": {
+        "n": 100,
+        "mean": 74.57178,
+        "sd": 1.9188666666666665,
+        "min": 69.832,
+        "max": 77.902
+      },
+      "cpu_utilization": {
+        "n": 100,
+        "mean": 100.0,
+        "sd": 0.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "memory_utilization": {
+        "n": 100,
+        "mean": 23.2945,
+        "sd": 0.013209653647803576,
+        "min": 23.26,
+        "max": 23.31
+      }
+    },
+    {
+      "name": "final_rest",
+      "role": "rest",
+      "kind": "idle",
+      "apps_listed": [],
+      "level_listed": 0,
+      "apps_started": [],
+      "apps_skipped": [],
+      "level_ran": 0,
+      "status": "completed",
+      "has_phase_end": true,
+      "start_ms": 1794284298733,
+      "stop_requested_ms": 1794284598734,
+      "duration_s_planned": 300,
+      "interval_from_60s_ms": [
+        1794284358733,
+        1794284598734
+      ],
+      "reading_nearest_start": {
+        "t_ms": 1794284298772,
+        "offset_ms": 39,
+        "value": 76.826
+      },
+      "reading_nearest_end": {
+        "t_ms": 1794284598774,
+        "offset_ms": 40,
+        "value": 53.692
+      },
+      "temperature": {
+        "n": 80,
+        "mean": 57.0545,
+        "sd": 1.9623211649550087,
+        "min": 54.23,
+        "max": 61.224
+      },
+      "cpu_utilization": {
+        "n": 80,
+        "mean": 0.213125,
+        "sd": 0.18630717625483628,
+        "min": 0.0,
+        "max": 1.68
+      },
+      "memory_utilization": {
+        "n": 80,
+        "mean": 22.80675,
+        "sd": 0.023695056366308077,
+        "min": 22.76,
+        "max": 22.86
+      }
+    }
+  ],
+  "levels": [
+    {
+      "phase": "idle_baseline",
+      "role": "baseline",
+      "level_listed": 0,
+      "level_ran": 0,
+      "status": "completed"
+    },
+    {
+      "phase": "A1_alone",
+      "role": "single",
+      "level_listed": 1,
+      "level_ran": 1,
+      "status": "completed"
+    },
+    {
+      "phase": "A2_alone",
+      "role": "single",
+      "level_listed": 1,
+      "level_ran": 1,
+      "status": "completed"
+    },
+    {
+      "phase": "A3_alone",
+      "role": "single",
+      "level_listed": 1,
+      "level_ran": 1,
+      "status": "completed"
+    },
+    {
+      "phase": "A4_alone",
+      "role": "single",
+      "level_listed": 1,
+      "level_ran": 1,
+      "status": "completed"
+    },
+    {
+      "phase": "A1_A2",
+      "role": "multi",
+      "level_listed": 2,
+      "level_ran": 2,
+      "status": "completed"
+    },
+    {
+      "phase": "A1_A2_A3",
+      "role": "multi",
+      "level_listed": 3,
+      "level_ran": 3,
+      "status": "completed"
+    },
+    {
+      "phase": "A1_A2_A3_A4",
+      "role": "multi",
+      "level_listed": 4,
+      "level_ran": 4,
+      "status": "completed"
+    },
+    {
+      "phase": "full_load",
+      "role": "full_load",
+      "level_listed": 1,
+      "level_ran": 1,
+      "status": "completed"
+    }
+  ],
+  "footprints": {
+    "A1": {
+      "app": "A1",
+      "phase": "A1_alone",
+      "role": "single",
+      "phase_status": "completed",
+      "status": "footprint",
+      "cpu_pp": 27.43075,
+      "mem_pp": 4.735375000000001,
+      "app_interval": {
+        "cpu_utilization": {
+          "n": 80,
+          "mean": 27.631,
+          "sd": 0.1703503463639832,
+          "min": 27.26,
+          "max": 28.33
+        },
+        "memory_utilization": {
+          "n": 80,
+          "mean": 28.3185,
+          "sd": 0.05086840804181744,
+          "min": 28.23,
+          "max": 28.41
+        }
+      },
+      "baseline_interval": {
+        "cpu_utilization": {
+          "n": 80,
+          "mean": 0.20024999999999998,
+          "sd": 0.21298942149995637,
+          "min": 0.0,
+          "max": 1.93
+        },
+        "memory_utilization": {
+          "n": 80,
+          "mean": 23.583125,
+          "sd": 0.06802072934226097,
+          "min": 23.5,
+          "max": 23.94
+        }
+      },
+      "sd_kind": "sample (n-1)"
+    },
+    "A2": {
+      "app": "A2",
+      "phase": "A2_alone",
+      "role": "single",
+      "phase_status": "completed",
+      "status": "footprint",
+      "cpu_pp": 25.131625,
+      "mem_pp": 10.450500000000002,
+      "app_interval": {
+        "cpu_utilization": {
+          "n": 80,
+          "mean": 25.331875,
+          "sd": 0.06821584785615574,
+          "min": 25.19,
+          "max": 25.48
+        },
+        "memory_utilization": {
+          "n": 80,
+          "mean": 34.033625,
+          "sd": 0.02014150887462949,
+          "min": 34.01,
+          "max": 34.08
+        }
+      },
+      "baseline_interval": {
+        "cpu_utilization": {
+          "n": 80,
+          "mean": 0.20024999999999998,
+          "sd": 0.21298942149995637,
+          "min": 0.0,
+          "max": 1.93
+        },
+        "memory_utilization": {
+          "n": 80,
+          "mean": 23.583125,
+          "sd": 0.06802072934226097,
+          "min": 23.5,
+          "max": 23.94
+        }
+      },
+      "sd_kind": "sample (n-1)"
+    },
+    "A3": {
+      "app": "A3",
+      "phase": "A3_alone",
+      "role": "single",
+      "phase_status": "completed",
+      "status": "footprint",
+      "cpu_pp": 0.8935,
+      "mem_pp": 17.076249999999998,
+      "app_interval": {
+        "cpu_utilization": {
+          "n": 80,
+          "mean": 1.09375,
+          "sd": 0.29935954843717,
+          "min": 0.42,
+          "max": 1.85
+        },
+        "memory_utilization": {
+          "n": 80,
+          "mean": 40.659375,
+          "sd": 0.1617181776651649,
+          "min": 40.51,
+          "max": 41.15
+        }
+      },
+      "baseline_interval": {
+        "cpu_utilization": {
+          "n": 80,
+          "mean": 0.20024999999999998,
+          "sd": 0.21298942149995637,
+          "min": 0.0,
+          "max": 1.93
+        },
+        "memory_utilization": {
+          "n": 80,
+          "mean": 23.583125,
+          "sd": 0.06802072934226097,
+          "min": 23.5,
+          "max": 23.94
+        }
+      },
+      "sd_kind": "sample (n-1)"
+    },
+    "A4": {
+      "app": "A4",
+      "phase": "A4_alone",
+      "role": "single",
+      "phase_status": "completed",
+      "status": "footprint",
+      "cpu_pp": 25.027375,
+      "mem_pp": -0.2759999999999998,
+      "app_interval": {
+        "cpu_utilization": {
+          "n": 80,
+          "mean": 25.227625,
+          "sd": 0.07089381880180878,
+          "min": 25.1,
+          "max": 25.61
+        },
+        "memory_utilization": {
+          "n": 80,
+          "mean": 23.307125,
+          "sd": 0.12350568838434563,
+          "min": 23.19,
+          "max": 23.59
+        }
+      },
+      "baseline_interval": {
+        "cpu_utilization": {
+          "n": 80,
+          "mean": 0.20024999999999998,
+          "sd": 0.21298942149995637,
+          "min": 0.0,
+          "max": 1.93
+        },
+        "memory_utilization": {
+          "n": 80,
+          "mean": 23.583125,
+          "sd": 0.06802072934226097,
+          "min": 23.5,
+          "max": 23.94
+        }
+      },
+      "sd_kind": "sample (n-1)"
+    },
+    "burn4": {
+      "app": "burn4",
+      "phase": "full_load",
+      "role": "full_load",
+      "phase_status": "completed",
+      "status": "footprint",
+      "cpu_pp": 99.79975,
+      "mem_pp": -0.2886249999999997,
+      "app_interval": {
+        "cpu_utilization": {
+          "n": 100,
+          "mean": 100.0,
+          "sd": 0.0,
+          "min": 100.0,
+          "max": 100.0
+        },
+        "memory_utilization": {
+          "n": 100,
+          "mean": 23.2945,
+          "sd": 0.013209653647803576,
+          "min": 23.26,
+          "max": 23.31
+        }
+      },
+      "baseline_interval": {
+        "cpu_utilization": {
+          "n": 80,
+          "mean": 0.20024999999999998,
+          "sd": 0.21298942149995637,
+          "min": 0.0,
+          "max": 1.93
+        },
+        "memory_utilization": {
+          "n": 80,
+          "mean": 23.583125,
+          "sd": 0.06802072934226097,
+          "min": 23.5,
+          "max": 23.94
+        }
+      },
+      "sd_kind": "sample (n-1)"
+    }
+  },
+  "scoring": {
+    "model": {
+      "model_id": "v0",
+      "a": 52.843074666732754,
+      "b": 0.16035806613933715,
+      "tau_s": 20.0,
+      "d": 0.0,
+      "fitted_here": false
+    },
+    "horizons_s": [
+      15,
+      30,
+      60,
+      120,
+      240,
+      300
+    ],
+    "margin_c": 0.54,
+    "sensor_step_c": 0.538,
+    "whole_session": {
+      "computed": true,
+      "span_ms": {
+        "origin_from": 1794281172782,
+        "to": 1794284598747,
+        "session_start": 1794280872782
+      },
+      "skipped": {
+        "no_target": 0,
+        "target_outside_fold": 255,
+        "no_load": 0
+      },
+      "n_pairs": 6591,
+      "horizons": {
+        "15": {
+          "n": 1136,
+          "mae_v0": 1.4871084653386368,
+          "bias_v0": -1.315489089979814,
+          "mae_hold_last": 0.7288573943661971,
+          "bias_hold_last": -0.0052095070422535205,
+          "gap": -0.7582510709724397,
+          "verdict": "no difference claimed"
+        },
+        "30": {
+          "n": 1131,
+          "mae_v0": 2.1294309021063964,
+          "bias_v0": -1.9439880312425075,
+          "mae_hold_last": 1.2158514588859417,
+          "bias_hold_last": -0.0028541114058355387,
+          "gap": -0.9135794432204547,
+          "verdict": "no difference claimed"
+        },
+        "60": {
+          "n": 1121,
+          "mae_v0": 2.582251724032682,
+          "bias_v0": -2.399387457789231,
+          "mae_hold_last": 2.22206958073149,
+          "bias_hold_last": 0.00863871543264943,
+          "gap": -0.36018214330119225,
+          "verdict": "no difference claimed"
+        },
+        "120": {
+          "n": 1101,
+          "mae_v0": 2.739585286394397,
+          "bias_v0": -2.5589103529144204,
+          "mae_hold_last": 4.05576748410536,
+          "bias_hold_last": 0.03518256130790194,
+          "gap": 1.3161821977109627,
+          "verdict": "better than hold-last"
+        },
+        "240": {
+          "n": 1061,
+          "mae_v0": 2.787326520470621,
+          "bias_v0": -2.6003269423994744,
+          "mae_hold_last": 6.2572290292177195,
+          "bias_hold_last": 0.043607917059378,
+          "gap": 3.4699025087470985,
+          "verdict": "better than hold-last"
+        },
+        "300": {
+          "n": 1041,
+          "mae_v0": 2.7970990642856326,
+          "bias_v0": -2.6065086697683912,
+          "mae_hold_last": 6.611043227665705,
+          "bias_hold_last": -0.06408453410182505,
+          "gap": 3.813944163380073,
+          "verdict": "better than hold-last"
+        }
+      }
+    },
+    "full_load_and_final_rest": {
+      "computed": true,
+      "span_ms": {
+        "from": 1794283938620,
+        "to": 1794284598734
+      },
+      "final_rest_ran": true,
+      "skipped": {
+        "no_target": 0,
+        "target_outside_fold": 255,
+        "no_load": 0
+      },
+      "n_pairs": 1065,
+      "horizons": {
+        "15": {
+          "n": 215,
+          "mae_v0": 2.6112402089874047,
+          "bias_v0": -2.588020009812425,
+          "mae_hold_last": 0.9784093023255811,
+          "bias_hold_last": 0.1726604651162791,
+          "gap": -1.6328309066618236,
+          "verdict": "no difference claimed"
+        },
+        "30": {
+          "n": 210,
+          "mae_v0": 3.8587210823151783,
+          "bias_v0": -3.8587210823151783,
+          "mae_hold_last": 1.685733333333333,
+          "bias_hold_last": 0.46114285714285724,
+          "gap": -2.1729877489818454,
+          "verdict": "no difference claimed"
+        },
+        "60": {
+          "n": 200,
+          "mae_v0": 4.866897176192432,
+          "bias_v0": -4.866897176192432,
+          "mae_hold_last": 3.1957199999999997,
+          "bias_hold_last": 1.1997400000000003,
+          "gap": -1.6711771761924323,
+          "verdict": "no difference claimed"
+        },
+        "120": {
+          "n": 180,
+          "mae_v0": 5.348738595893575,
+          "bias_v0": -5.348738595893575,
+          "mae_hold_last": 6.243788888888888,
+          "bias_hold_last": 3.0755666666666666,
+          "gap": 0.8950502929953128,
+          "verdict": "better than hold-last"
+        },
+        "240": {
+          "n": 140,
+          "mae_v0": 5.348125760456198,
+          "bias_v0": -5.348125760456198,
+          "mae_hold_last": 12.508499999999998,
+          "bias_hold_last": 8.404328571428572,
+          "gap": 7.1603742395438,
+          "verdict": "better than hold-last"
+        },
+        "300": {
+          "n": 120,
+          "mae_v0": 5.080875499692647,
+          "bias_v0": -5.080875499692647,
+          "mae_hold_last": 15.046066666666665,
+          "bias_hold_last": 11.575966666666666,
+          "gap": 9.965191166974018,
+          "verdict": "better than hold-last"
+        }
+      }
+    }
+  },
+  "descriptive_checks": {
+    "e1": {
+      "target_above_c": 69.0,
+      "n": 1182,
+      "bias_v0": -5.119285773495423,
+      "per_horizon": {
+        "15": {
+          "n": 197,
+          "bias_v0": -3.142620313733905
+        },
+        "30": {
+          "n": 197,
+          "bias_v0": -4.589858425421191
+        },
+        "60": {
+          "n": 197,
+          "bias_v0": -5.558151393510802
+        },
+        "120": {
+          "n": 197,
+          "bias_v0": -5.801262650918653
+        },
+        "240": {
+          "n": 197,
+          "bias_v0": -5.8119004921951145
+        },
+        "300": {
+          "n": 197,
+          "bias_v0": -5.811921365192874
+        }
+      },
+      "sign_convention": "prediction minus actual; no decision rule"
+    },
+    "e3": {
+      "envelope_max_c": 70.908,
+      "readings_in_session_span": 1241,
+      "n_above_envelope_max": 146,
+      "session_max_c": 77.902,
+      "n_above_envelope_max_whole_log": 146,
+      "whole_log_max_c": 77.902
+    }
+  },
+  "inputs": {
+    "receiver": {
+      "name": "receiver_20261110T030822Z.jsonl",
+      "sha256_before": "bee5ec9d6a6ffb2f231151473365ead30a95197f8e04c7e721382f03c20ebdc0",
+      "sha256_after": "bee5ec9d6a6ffb2f231151473365ead30a95197f8e04c7e721382f03c20ebdc0",
+      "unchanged": true,
+      "bytes": 883969
+    },
+    "runlog": {
+      "name": "apps_session_2.jsonl",
+      "sha256_before": "eec7a6aab6343fc5a978f38d59ff893fb0e16fc645f7672a82e99fe12a10dc95",
+      "sha256_after": "eec7a6aab6343fc5a978f38d59ff893fb0e16fc645f7672a82e99fe12a10dc95",
+      "unchanged": true,
+      "bytes": 13580
+    },
+    "model": {
+      "name": "PI_MODEL_V0_FROZEN_2026-11-08.json",
+      "sha256_before": "d0e9890dd93e8a3d2a839e17349589bbef30bcc663d4d2534639e54578f200ce",
+      "sha256_after": "d0e9890dd93e8a3d2a839e17349589bbef30bcc663d4d2534639e54578f200ce",
+      "unchanged": true,
+      "bytes": 5339
+    },
+    "apps_config": {
+      "name": "apps_config_2026-11-09.json",
+      "sha256_before": "8c87de7732c3b946390af58c29659d264d16f4dfc085e46d495252b1b3cb3509",
+      "sha256_after": "8c87de7732c3b946390af58c29659d264d16f4dfc085e46d495252b1b3cb3509",
+      "unchanged": true,
+      "bytes": 1602
+    },
+    "schedule": {
+      "name": "apps_schedule_2026-11-08.json",
+      "sha256_before": "12981b5373082638aced7cc3589f21436371747f235ef973e6fd6e6dd06901b0",
+      "sha256_after": "12981b5373082638aced7cc3589f21436371747f235ef973e6fd6e6dd06901b0",
+      "unchanged": true,
+      "bytes": 1824
+    }
+  },
+  "frozen_inputs": {
+    "model_sha256": "d0e9890dd93e8a3d2a839e17349589bbef30bcc663d4d2534639e54578f200ce",
+    "model_expected_sha256": "d0e9890dd93e8a3d2a839e17349589bbef30bcc663d4d2534639e54578f200ce",
+    "model_commit": "566e286",
+    "fit_tool_sha256": "9b425a717b2b4f91805b4d2ab4e237d30c315c007abe1fd415e38fcd0e05fee7",
+    "fit_tool_expected_sha256": "9b425a717b2b4f91805b4d2ab4e237d30c315c007abe1fd415e38fcd0e05fee7",
+    "rules_note": "notes/PI_APPS_SESSION_RULES_2026-11-08.md",
+    "rules_note_sha256": "5fe43a381dfde7fd572c05ac7149dbbd2b4dd9f7b1bb740f1050961f7628a3ee",
+    "this_tool_sha256": "0896101d91276e3822494d91f289ae65b9c131d623b810d02e2f75fc54200159"
+  },
+  "profiles_omitted": []
+}
