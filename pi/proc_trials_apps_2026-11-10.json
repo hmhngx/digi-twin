@@ -1,0 +1,65 @@
+{
+  "apps": {
+    "A1": {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-f",
+        "lavfi",
+        "-i",
+        "testsrc2=size=640x360:rate=30",
+        "-t",
+        "100000",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-threads",
+        "1",
+        "-f",
+        "null",
+        "-"
+      ],
+      "mem_estimate_mib": 100,
+      "expected_comm": "ffmpeg",
+      "kind": "cpu",
+      "expected_peak_mem_pct": 28.3
+    },
+    "A2": {
+      "argv": [
+        "sh",
+        "-c",
+        "exec xz -6 -T1 -c < /dev/urandom > /dev/null"
+      ],
+      "mem_estimate_mib": 120,
+      "expected_comm": "xz",
+      "kind": "cpu",
+      "expected_peak_mem_pct": 34.0
+    },
+    "A3": {
+      "argv": [
+        "./dtw_bin/dtw_memhold",
+        "-c",
+        "import time\nb = bytearray(150 * 1024 * 1024)\nwhile True:\n    for i in range(0, len(b), 4096):\n        b[i] = 1\n    time.sleep(1)\n"
+      ],
+      "mem_estimate_mib": 150,
+      "expected_comm": "dtw_memhold",
+      "kind": "mem",
+      "expected_peak_mem_pct": 40.7
+    },
+    "A4": {
+      "argv": [
+        "./dtw_bin/dtw_hashloop",
+        "-c",
+        "import hashlib\nd = b'x' * 65536\nwhile True:\n    hashlib.sha256(d).digest()\n"
+      ],
+      "mem_estimate_mib": 20,
+      "expected_comm": "dtw_hashloop",
+      "kind": "cpu",
+      "expected_peak_mem_pct": 23.3
+    }
+  }
+}

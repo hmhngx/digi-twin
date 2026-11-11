@@ -1,0 +1,98 @@
+{
+  "best_case_s": 4500,
+  "format": 1,
+  "opening_s": 300,
+  "pre_s": 60,
+  "rest_band_c": 1.0,
+  "rest_cap_s": 600,
+  "rest_stable_s": 60,
+  "run_s": 300,
+  "spec": {
+    "opening_s": 300,
+    "pre_s": 60,
+    "programs": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+    ],
+    "replicates": 2,
+    "rest_band_c": 1.0,
+    "rest_cap_s": 600,
+    "rest_stable_s": 60,
+    "run_s": 300
+  },
+  "trials": [
+    {
+      "block": 1,
+      "id": "T01_A1_b1",
+      "index": 0,
+      "kind": "program",
+      "program": "A1"
+    },
+    {
+      "block": 1,
+      "id": "T02_A2_b1",
+      "index": 1,
+      "kind": "program",
+      "program": "A2"
+    },
+    {
+      "block": 1,
+      "id": "T03_A3_b1",
+      "index": 2,
+      "kind": "program",
+      "program": "A3"
+    },
+    {
+      "block": 1,
+      "id": "T04_A4_b1",
+      "index": 3,
+      "kind": "program",
+      "program": "A4"
+    },
+    {
+      "block": 1,
+      "id": "T05_CTL_b1",
+      "index": 4,
+      "kind": "control",
+      "program": null
+    },
+    {
+      "block": 2,
+      "id": "T06_A4_b2",
+      "index": 5,
+      "kind": "program",
+      "program": "A4"
+    },
+    {
+      "block": 2,
+      "id": "T07_A3_b2",
+      "index": 6,
+      "kind": "program",
+      "program": "A3"
+    },
+    {
+      "block": 2,
+      "id": "T08_A2_b2",
+      "index": 7,
+      "kind": "program",
+      "program": "A2"
+    },
+    {
+      "block": 2,
+      "id": "T09_A1_b2",
+      "index": 8,
+      "kind": "program",
+      "program": "A1"
+    },
+    {
+      "block": 2,
+      "id": "T10_CTL_b2",
+      "index": 9,
+      "kind": "control",
+      "program": null
+    }
+  ],
+  "worst_case_s": 9900
+}

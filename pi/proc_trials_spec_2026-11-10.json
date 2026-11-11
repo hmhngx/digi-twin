@@ -1,0 +1,15 @@
+{
+  "programs": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+  ],
+  "replicates": 2,
+  "opening_s": 300,
+  "pre_s": 60,
+  "run_s": 300,
+  "rest_stable_s": 60,
+  "rest_cap_s": 600,
+  "rest_band_c": 1.0
+}
