@@ -21,6 +21,10 @@ METRICS (all fixed beforehand; times are the Pi clock, t_epoch_ms of the runner'
   secondary       over [run_start + 60 s, run_start + run_s]: mean overall cpu %, memory %, active processes, the sampler's own
                   share, the unattributed share, and the mean cpu % by process name. The logger lists only the top processes of
                   each sample, so a name missing from a sample's list counts as 0 there: these per-name means are lower bounds.
+  per core and    also secondary and descriptive, over the same window (warmup samples left out): the mean busy % of each CPU core named
+  process count   anywhere in the logger file (cores_pct), and for procs.n_total the mean, minimum and maximum, plus the mean over the
+                  window minus the mean over the trial's own pre-window [run_start - 60 s, run_start). A null or missing reading is
+                  skipped, never counted as 0; a core or count with no reading in a window is null. No flag and no rule uses these.
   ground truth    the most frequent top process over [run_start + 10 s, run_start + run_s] must be the program's expected name
                   (by cpu % for a cpu program, by resident memory among the listed processes for a memory program); a control
                   must not show any trial program as its top process.
@@ -71,6 +75,7 @@ RUNNER_HARD = ("app_not_started", "exited_early", "guard", "interrupted")
 RUNNER_SOFT = ("rest_incomplete",)
 HARD_ORDER = ("not_run", "app_not_started", "exited_early", "guard", "interrupted", "insufficient_data", "gaps", "name_mismatch",
               "control_contaminated")
+CORES_HEADING = "## Per-core busy % and process count (secondary, descriptive)"
 NO_DIFFERENCE = "no difference detectable at this sample size"
 WORDING = "followed by a rise of X C relative to the pre-window in these trials on this board"
 
@@ -142,6 +147,20 @@ class _Samples:
         i = bisect.bisect_left(self.times, lo)
         j = bisect.bisect_right(self.times, hi) if closed_hi else bisect.bisect_left(self.times, hi)
         return self.rows[i:j]
+
+
+def _core_order(name: str) -> Tuple[int, int, str]:
+    return (0, int(name), name) if name.isascii() and name.isdigit() else (1, 0, name)
+
+
+def _core_ids(rows: Sequence[Mapping[str, Any]]) -> List[str]:
+    """Every core named in the cores_pct of any logger sample (whatever its value), in numeric order."""
+    seen = set()
+    for r in rows:
+        cores = r.get("cores_pct")
+        if isinstance(cores, dict):
+            seen.update(k for k in cores if isinstance(k, str))
+    return sorted(seen, key=_core_order)
 
 
 def _temps(rows: Sequence[Mapping[str, Any]]) -> List[Tuple[int, float]]:
@@ -230,8 +249,10 @@ def _trial_metrics(tr: Dict[str, Any], samples: _Samples, interval_ms: float, in
         out["expected_comm"] = program_info.get("expected_comm")
     metrics: Dict[str, Any] = {k: None for k in ("start_temp_c", "pre_mean_c", "last60_mean_c", "temp_rise_300", "slope_c_per_min", "max_temp_c",
                                                  "mean_cpu_pct", "mean_mem_pct", "mean_n_active", "mean_self_cpu_pct",
-                                                 "mean_unattributed_pct", "top_name", "top_name_share")}
+                                                 "mean_unattributed_pct", "top_name", "top_name_share", "mean_n_total", "min_n_total",
+                                                 "max_n_total", "pre_mean_n_total", "delta_n_total")}
     metrics["per_name_cpu_pct"] = {}
+    metrics["per_core_busy_pct"] = {}
     metrics["throttled_hex_seen"] = []
     analysis_flags: List[str] = []
     if rs_ev is None:
@@ -267,6 +288,17 @@ def _trial_metrics(tr: Dict[str, Any], samples: _Samples, interval_ms: float, in
         metrics["mean_n_active"] = _mean(_field(sec, lambda r: r["procs"]["n_active"]))
         metrics["mean_self_cpu_pct"] = _mean(_field(sec, lambda r: r["self"]["cpu_pct"]))
         metrics["mean_unattributed_pct"] = _mean(_field(sec, lambda r: r["unattributed_cpu_pct"]))
+        # per core and total process count: secondary and descriptive, the same window; a null or missing reading is skipped
+        metrics["per_core_busy_pct"] = {c: _mean(_field(sec, lambda r, c=c: r["cores_pct"][c])) for c in _core_ids(samples.rows)}
+        run_totals = _field(sec, lambda r: r["procs"]["n_total"])
+        pre_totals = _field([r for r in samples.window(rs - PRE_S * 1000, rs, closed_hi=False) if not r.get("warmup")],
+                            lambda r: r["procs"]["n_total"])
+        metrics["mean_n_total"] = _mean(run_totals)
+        metrics["min_n_total"] = min(run_totals, default=None)
+        metrics["max_n_total"] = max(run_totals, default=None)
+        metrics["pre_mean_n_total"] = _mean(pre_totals)
+        if run_totals and pre_totals:
+            metrics["delta_n_total"] = metrics["mean_n_total"] - metrics["pre_mean_n_total"]
         per_name: Dict[str, List[float]] = {}
         with_top = [r for r in sec if isinstance(r.get("top"), list)]
         sums: Dict[str, float] = {}
@@ -420,7 +452,7 @@ def analyse(log_records: Sequence[Mapping[str, Any]], event_records: Sequence[Ma
             trials.append({"id": trial_id, "index": position, "position": position, "kind": None, "program": None, "block": _block(trial_id),
                            "rest_s": None, "rest_incomplete": False, "expected_comm": None, "temp_rise_300": None, "start_temp_c": None,
                            "hard_flags": ["not_run"], "soft_flags": [], "flags": ["not_run"], "valid": False, "per_name_cpu_pct": {},
-                           "throttled_hex_seen": []})
+                           "per_core_busy_pct": {}, "throttled_hex_seen": []})
     trials.sort(key=lambda t: t["position"])
 
     controls = [t for t in trials if t["kind"] == "control"]
@@ -453,6 +485,34 @@ def analyse(log_records: Sequence[Mapping[str, Any]], event_records: Sequence[Ma
 # --------------------------------------------------------------------------
 def _f(x: Any, nd: int = 2) -> str:
     return "-" if x is None else ("%.*f" % (nd, x) if isinstance(x, float) else str(x))
+
+
+def _cores_and_counts_section(rep: Mapping[str, Any]) -> List[str]:
+    trials = rep["trials"]
+    cores = sorted({c for t in trials for c in (t.get("per_core_busy_pct") or {})}, key=_core_order)
+    L = [CORES_HEADING, "",
+         "- Secondary and descriptive. Over [run_start + 60 s, run_start + run_s], the window of the other secondary metrics, warmup lines left out.",
+         "- A missing or null reading is skipped, never counted as 0. A core with no number in a trial's window shows `-`.",
+         "- Core columns: the mean busy % of each CPU core named anywhere in the logger file, over the lines that have a number for that core.",
+         "- n_total: the processes counted by the sampler (design note D7). Its mean, minimum and maximum over the window, and the mean over the "
+         "window minus the mean over the trial's own pre-window [run_start - 60 s, run_start).",
+         "- These numbers are not part of the claim rule and carry no flag.", ""]
+    head = "| %d | %s | %s | %s |"
+    if cores:
+        L += ["| # | id | kind | program | %s |" % " | ".join("core %s" % c for c in cores), "|---|---|---|---|" + "---|" * len(cores)]
+        for t in trials:
+            per = t.get("per_core_busy_pct") or {}
+            L.append((head % (t["position"] + 1, t["id"], t["kind"] or "-", t["program"] or "-")) + " " +
+                     " | ".join(_f(per.get(c)) for c in cores) + " |")
+    else:
+        L.append("- no per-core readings in the logger file")
+    L += ["", "| # | id | kind | program | n_total mean | min | max | pre-window mean | mean minus pre-window mean |", "|---|---|---|---|---|---|---|---|---|"]
+    for t in trials:
+        L.append((head % (t["position"] + 1, t["id"], t["kind"] or "-", t["program"] or "-")) + " " + " | ".join([
+            _f(t.get("mean_n_total")), _f(t.get("min_n_total"), 0), _f(t.get("max_n_total"), 0), _f(t.get("pre_mean_n_total")),
+            _f(t.get("delta_n_total"))]) + " |")
+    L.append("")
+    return L
 
 
 def render_markdown(rep: Mapping[str, Any]) -> str:
@@ -489,6 +549,7 @@ def render_markdown(rep: Mapping[str, Any]) -> str:
             _f(t.get("mean_n_active")), top, _f(t.get("rest_s"), 1), ", ".join(t["flags"]) or "none"))
     L += ["", "The start temperature is the mean of each trial's own pre-window, a covariate: a trial that begins above the session baseline is not "
           "corrected, only marked. `rise_300` is a FIXED-TIME measure (last minute of the 300 s run minus the pre-window), not a steady-state value.", ""]
+    L += _cores_and_counts_section(rep)
     L += ["## Programs", "", "| program | expected process | kind | valid / trials | mean rise C | range C | rest_incomplete |", "|---|---|---|---|---|---|---|"]
     for p in rep["programs"]:
         L.append("| %s | %s | %s | %d / %d | %s | %s | %d |" % (p["program"], p["expected_comm"], p["kind"], p["n_valid"], p["n_trials"],
