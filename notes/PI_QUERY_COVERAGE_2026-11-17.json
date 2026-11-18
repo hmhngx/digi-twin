@@ -1,0 +1,60 @@
+{
+  "name": "PI_QUERY_COVERAGE_2026-11-17",
+  "created": "2026-11-17",
+  "status": "EXPLORATORY. NOT VALIDATED. Derived, not measured here: every number below is copied from the committed file or the code line named next to it. It describes the range of the data each model was fitted on, so that scripts/query_pi_twin.py can say CANNOT TELL (rules b and c). It is not a model, it changes nothing in any frozen file, and it says nothing about what the Pi will or will not do. No power is measured on a Pi 3 B+.",
+  "format": 1,
+  "source_sha256_kind": "SHA-256 of the source file with CRLF replaced by LF (the git blob), as checked on 2026-11-17",
+  "models": {
+    "v0": {
+      "meaning": "frozen model v0: fitted on run 1 (30 Oct 2026) only",
+      "max_observed_temperature_c": {
+        "value": 70.908,
+        "source": "notes/PI_ASK_COVERAGE_2026-11-08.json, max_observed_temperature_c.value",
+        "source_sha256": "0edbb940981ce248333f3a9d4dab731e05c5ccd48345d3c40e5083877e0087b3"
+      },
+      "longest_hold_ge_75pct_cpu_s": {
+        "value": 90,
+        "source": "notes/PI_ASK_COVERAGE_2026-11-08.json, longest_hold_ge_75pct_cpu_s.value",
+        "source_sha256": "0edbb940981ce248333f3a9d4dab731e05c5ccd48345d3c40e5083877e0087b3"
+      }
+    },
+    "v1": {
+      "meaning": "v1 candidate C1: fitted on run 1 and the Monday 2026-11-09 apps session (notes/PI_MODEL_V1_CANDIDATE_2026-11-14.json, status); the range is the wider of the two sources",
+      "max_observed_temperature_c": {
+        "value": 77.902,
+        "source": "notes/PI_APPS_COVERAGE_EXTRA_2026-11-09.json, max_observed_temperature_c (77.902), which is above the default file's 70.908",
+        "source_sha256": "96002b8cc17417b5a3bcbf7d4a00bdf015a7841a27a8959b36d71ffbf5a6232a"
+      },
+      "longest_hold_ge_75pct_cpu_s": {
+        "value": 360,
+        "source": "notes/PI_APPS_COVERAGE_EXTRA_2026-11-09.json, longest_hold_ge_75pct_s (360), which is above the default file's 90",
+        "source_sha256": "96002b8cc17417b5a3bcbf7d4a00bdf015a7841a27a8959b36d71ffbf5a6232a"
+      }
+    }
+  },
+  "total_ram_mib": {
+    "value": 905.04296875,
+    "source": "notes/PI_ASK_COVERAGE_2026-11-08.json, pi_total_ram_reference.mib (MemTotal 926764 kiB)",
+    "source_sha256": "0edbb940981ce248333f3a9d4dab731e05c5ccd48345d3c40e5083877e0087b3"
+  },
+  "memory_reserve_mib": {
+    "value": 200,
+    "source": "scripts/ask_pi_twin.py, MEM_RESERVE_MIB (line 66)",
+    "source_sha256": "fa08ffd48e480c8e9d522121811a65baa154a049ee83a2e48d7a0420f03bf145"
+  },
+  "high_cpu_pct": {
+    "value": 75,
+    "source": "scripts/ask_pi_twin.py, HIGH_CPU_PCT (line 67)",
+    "source_sha256": "fa08ffd48e480c8e9d522121811a65baa154a049ee83a2e48d7a0420f03bf145"
+  },
+  "stale_after_s": {
+    "value": 9,
+    "source": "twin/config.py, FAILURE_TOLERANCE_SEC default (line 25); the same default is DEFAULT_STALE_AFTER_S in scripts/ask_pi_twin.py (line 65)",
+    "source_sha256": "22feceef1bafd51abf10f2b16d97af87561cc5814f702500b9e84379d6129810"
+  },
+  "sensor_step_c": {
+    "value": 0.538,
+    "source": "notes/PI_ASK_COVERAGE_2026-11-08.json, sensor_step_c.value",
+    "source_sha256": "0edbb940981ce248333f3a9d4dab731e05c5ccd48345d3c40e5083877e0087b3"
+  }
+}
