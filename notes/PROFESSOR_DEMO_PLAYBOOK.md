@@ -36,7 +36,7 @@ Independent QA audit dated **2026-07-28** (`notes/VERIFICATION_REPORT.md`). Fres
 - **Outbound pipeline:** Ditto target connection → Mosquitto → Telegraf → Influx. Connection does **not** survive cluster restart without recreate.
 - **Failure detector:** pause → `FAILED` → resume → `CLEARED`. Hold is **passive** (publisher skips paused IDs); detector does not PATCH “held” values into Ditto.
 - **Aggregator:** rack then cluster in the **same** cycle (cluster reads rack features only). Wall-clock waits up to `AGGREGATE_INTERVAL_SEC`.
-- **Grafana:** dashboard `clustertwin-main` present; panels query live Influx data via API (verified 2026-08-06). Login: `admin` / `AuditPass123!` (session password after audit reset). Default `admin`/`admin` still returns 401 Basic Auth this session.
+- **Grafana:** dashboard `clustertwin-main` present; panels query live Influx data via API (verified 2026-08-06). Login: `admin` / `<GRAFANA_ADMIN_PASSWORD>` (session password after audit reset). Default `admin`/`admin` still returns 401 Basic Auth this session.
 - **Scaling numbers:** dual metrics recorded; see §4 step 8. Untested beyond 10 nodes / 20 clients (`notes/SCALING_READINESS.md`).
 - **Fault tolerance:** 5 dated runs on record — 36.69 / 62.77 / 94.73 s (2026-07-28), 53.04 s (2026-08-06), 42.31 s (2026-08-13) — mean **57.91 s**, range **36.69–94.73 s** (`notes/fault_tolerance_results.md`).
 
@@ -258,7 +258,7 @@ Open:
 http://localhost:3000/d/clustertwin-main/cluster-twin-compute-monitoring
 ```
 
-**Credentials that worked this session:** `admin` / `AuditPass123!`  
+**Credentials that worked this session:** `admin` / `<GRAFANA_ADMIN_PASSWORD>`  
 (Form login returned `{"message":"Logged in"}`; Basic Auth to `/api/org` also 200. `admin`/`admin` → 401.)
 
 **Verified this session:** Grafana `/api/ds/query` against datasource UID `P4528D75AB74BE2EA` (`opentwins`) returned live `mqtt_consumer` CPU frames for `node_*` (HTTP 200, hundreds of frames over 5 minutes of data).
@@ -341,7 +341,7 @@ No for this code. Same loop: update racks, then cluster from those rack values. 
 
 ### Does Grafana work?
 
-This session: yes for panel data via API and login with `admin`/`AuditPass123!`. Audit caveat still relevant historically: Grafana 12 form login was broken for default credentials; do not assume `admin`/`admin`. If UI fails mid-demo, use the §4 step 6 fallback.
+This session: yes for panel data via API and login with `admin`/`<GRAFANA_ADMIN_PASSWORD>`. Audit caveat still relevant historically: Grafana 12 form login was broken for default credentials; do not assume `admin`/`admin`. If UI fails mid-demo, use the §4 step 6 fallback.
 
 ### Are you production-scale ready?
 

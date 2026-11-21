@@ -163,8 +163,8 @@ Wall-clock still waits up to `AGGREGATE_INTERVAL_SEC` (~5–7s) for the next cyc
 
 - Pod health OK after PVC/init fix; `/api/health` → `database: ok`, version 12.3.0.
 - Secret defaults `admin`/`admin`; form `POST /login` returns **HTTP 400** `form-auth.invalid` / `bad login data` (Grafana 12 form login broken/disabled path).
-- `grafana-cli admin reset-admin-password AuditPass123!` succeeded inside pod.
-- **Basic auth** `admin:AuditPass123!` works (`GET /api/org` → 200).
+- `grafana-cli admin reset-admin-password <GRAFANA_ADMIN_PASSWORD>` succeeded inside pod.
+- **Basic auth** `admin:<GRAFANA_ADMIN_PASSWORD>` worked when checked (`GET /api/org` → 200).
 
 ### Fix / verify
 
@@ -180,7 +180,7 @@ URL: `http://localhost:3000/d/clustertwin-main/cluster-twin-compute-monitoring` 
 
 ### Caveat
 
-Browser form login remains broken (`form-auth.invalid`). Access verified via API Basic Auth + datasource proxy. Password after reset: `AuditPass123!` (session-local; secret env may still say `admin`).
+Browser form login remains broken (`form-auth.invalid`). Access verified via API Basic Auth + datasource proxy. Password after reset: `<GRAFANA_ADMIN_PASSWORD>` (session-local; secret env may still say `admin`).
 
 ---
 
