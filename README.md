@@ -237,10 +237,10 @@ Auth (this lab, 2026-08-25):
 |---|---|---|---|
 | Ditto Things / Extended API | `ditto` | `ditto` | Twins, types, PATCH/GET. Subject `nginx:ditto`. |
 | Ditto Connectivity | `devops` | `foobar` | `/api/2/connections` only. **Never** against per-Thing policies. |
-| Grafana form + Basic Auth | `admin` | `AuditPass123!` | `POST /login` → HTTP 200 `"Logged in"`; `GET /api/org` → 200. |
+| Grafana form + Basic Auth | `admin` | `<GRAFANA_ADMIN_PASSWORD>` | `POST /login` → HTTP 200 `"Logged in"`; `GET /api/org` → 200 (as checked 2026-08-25). |
 | Grafana `admin` / `admin` | — | — | **HTTP 401** (`password-auth.failed`) |
 
-If Grafana’s PVC is wiped, the Kubernetes Secret may restore the platform default `admin`/`admin` and `AuditPass123!` will fail. Re-check live; do not assume either password forever.
+If Grafana’s PVC is wiped, the Kubernetes Secret may restore the platform default `admin`/`admin` and `<GRAFANA_ADMIN_PASSWORD>` will fail. Re-check live; do not assume either password forever.
 
 `INFLUX_TOKEN` lives only in `.env` (256 characters set this session). Copy it from ConfigMap `opentwins-telegraf-real-config`. **Do not commit `.env`.**
 
@@ -389,7 +389,7 @@ Those files remain **dated lab results** (2026-07-28 through 2026-08-13). This s
 - URL: http://localhost:3000/d/clustertwin-main/cluster-twin-compute-monitoring
 - UID: `clustertwin-main`
 - Title: `Cluster Twin - compute monitoring`
-- Login (2026-08-25): `admin` / `AuditPass123!` (not `admin`/`admin`)
+- Login (2026-08-25): `admin` / `<GRAFANA_ADMIN_PASSWORD>` (not `admin`/`admin`)
 - Repo JSON [grafana/dashboard.json](grafana/dashboard.json) pins datasource UID **`opentwins`**. Live Grafana (2026-08-25) has one Influx datasource: name `opentwins`, UID **`P4528D75AB74BE2EA`**, URL `http://opentwins-influxdb2:80`. Live dashboard **version 5** already uses `P4528D75AB74BE2EA` on all four panels. If you re-import the repo JSON, remap UID `opentwins` → that live UID.
 
 | Panel | Title | 2026-08-25 `POST /api/ds/query` |
