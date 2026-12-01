@@ -10,7 +10,7 @@ Today is Tuesday 2026-12-01. The Pi is OFF. The final deliverable is a written r
 2. Where things stand (stored numbers, in these recorded sessions): at one step (about 3 s) hold-last ("same as now") has the lowest error in all 3 sessions and both models lose to it. At 100 readings (about 300 s) v0 beats hold-last in 2 of 3 sessions, never on the Saturday set. Knowing the real CPU (oracle) removes most long-interval error in 2 sessions, not on Saturday.
 3. Recommended path: (A) one new laptop tool answers Q-INTERVAL on the existing logs (cards QI-1 to QI-5); (B) two laptop fits probe Q-WHY (QW-3 per-session fits, QW-4 leave-one-session-out); (C) ONE combined Pi sitting on Sun 6 Dec: blind session, hot hold with clock and throttle flags, idle windows, read-only Pi facts; (D) Phase 1 write-up and the go/no-go sheet on Tue 8 Dec; (E) analysis freeze Sun 13 Dec; writing Mon 14 to Wed 16 Dec.
 4. Dropped: programs at the same CPU % (already tested, E3), a memory term (already tested, E7), and "the baseline's error equals the natural change" as a test (it is an identity, no testable prediction; it is used only as a scale).
-5. Five biggest unknowns: (1) the professor's email; (2) the user's hours per day; (3) the Pi loan end (19 Dec UNVERIFIED) and the Pi's state after weeks off; (4) what "prediction interval" means (assumed: how far ahead); (5) whether the soft temperature limit (60 or 70 C, the Raspberry Pi pages disagree) acts on this board. Also open: which Phase 2 gate is in force.
+5. Five biggest unknowns: (1) the professor's email; (2) the user's hours per day; (3) the Pi loan end (Fri 18 Dec per the user, UNVERIFIED; first said 19 Dec) and the Pi's state after weeks off; (4) what "prediction interval" means (assumed: how far ahead); (5) whether the soft temperature limit (60 or 70 C, the Raspberry Pi pages disagree) acts on this board. Also open: which Phase 2 gate is in force.
 6. Decisions needed from the user (section 6, D-1 to D-10): meaning of "prediction interval"; Pi sitting yes or no; hours per day; CC time spent on Phase 2 preparation before the gate; which models go into the blind run; Phase 2 options O2 to O4 out of scope; Pi return date; room thermometer; writing reserve; cut order if the email changes the scope.
 7. Effort in hours (my estimates; the repository holds no timing records): Phase 1 CC 32 to 45, user 9 to 12. Smallest useful Phase 2 (only if Go) CC 22 to 30, user 6 to 9. Writing CC 10 to 14, user 8 to 10. Total CC 64 to 89, user 23 to 31.
 8. Critical path: answers to D-1 to D-10 (Tue 1) -> pre-registration signed off (Wed 2) -> blind scorer frozen and hashed (Fri 4) -> Pi sitting (Sun 6) -> scored once (Mon 7) -> go/no-go (Tue 8) -> if Go: Phase 2 pre-registration (Wed 9), sitting (Thu 10), analysis (Fri 11), retry slot (Sat 12) -> analysis freeze (Sun 13) -> writing (Mon 14 to Wed 16).
@@ -371,7 +371,7 @@ Two size choices for the smallest useful Phase 2:
 
 ### 4.3 Earliest and latest start of the smallest useful Phase 2 (P2-min(a))
 
-Assumptions: each gate costs one calendar day if the user answers the same day (a late answer moves every date below one day earlier); the analysis freeze is the end of Sun 13 Dec (5.4); the writing reserve is Mon 14 to Wed 16 Dec; the Pi return date is **UNVERIFIED** (the user says 19 Dec; the repository has no loan document, only "borrowed" with no date, [PRG:236]).
+Assumptions: each gate costs one calendar day if the user answers the same day (a late answer moves every date below one day earlier); the analysis freeze is the end of Sun 13 Dec (5.4); the writing reserve is Mon 14 to Wed 16 Dec; the Pi return date is **UNVERIFIED** (the user says Fri 18 Dec, corrected from 19 Dec on 2026-12-01; the repository has no loan document, only "borrowed" with no date, [PRG:236]).
 
 Case A, skeleton and tools pre-built (D-4): D = Go day and pre-registration frozen; D+1 sitting; D+2 analysis run once and results note. A failed sitting is retried on D+2 and analysed on D+3.
 
@@ -383,7 +383,7 @@ Case B, nothing pre-built: D = Go day; D+1 pre-registration frozen (the tools, a
 * **Latest start, one retry day, case B**: D+4 <= Sun 13 Dec, so D <= **Wed 9 Dec**. Without a retry day: D <= Thu 10 Dec.
 * The schedule in 5.1 uses D = Tue 8 Dec, one step earlier than the case B limit, so the retry sitting on Sat 12 Dec can still be analysed on Sun 13 Dec.
 * **Earliest start**: the day the Phase 1 numbers exist. With the Pi sitting on Sun 6 Dec and scoring on Mon 7 Dec: **Mon 7 Dec**. Without a Phase 1 sitting: Sun 6 Dec.
-* **Pi return**: the chain needs the Pi until Sat 12 Dec. If it goes back earlier than that, P2-min(a) is not feasible and only P2-min(L) is left. UNVERIFIED.
+* **Pi return**: the chain needs the Pi until Sat 12 Dec. If it goes back earlier than that, P2-min(a) is not feasible and only P2-min(L) is left. UNVERIFIED. On the stated Fri 18 Dec the loan ends two days after the report is due, so it does not limit the schedule; the limit is the last sitting day, Sat 12 Dec, which keeps the retry slot and the freeze. A last-resort extra sitting on Mon 14 or Tue 15 Dec is possible in principle but would use the writing reserve; it is not planned.
 * **Sensitivity**: each day the user answers late moves the latest D one day earlier; a Phase 1 sitting later than Mon 7 Dec removes the retry day.
 
 ## 5. Step 5: schedule, Tuesday 1 to Wednesday 16 December 2026
@@ -457,7 +457,7 @@ Method of estimate: size by analogy with earlier tools (the evaluation tool is 1
 | D-4 | Spend CC hours on Phase 2 preparation before the gate? | none / skeleton and profile tool (about 8 h) / everything | skeleton and profile tool | wasted CC hours if No-Go (no user hours); benefit: the latest start moves one step later (Wed 9 to Thu 10 Dec) and the schedule gains margin |
 | D-5 | Models in the blind session | v0 and C1 unchanged; or also a Phase 1 candidate | v0 and C1 unchanged | a candidate fitted after Phase 1 results cannot be frozen before Sun 6 Dec; it would need sitting 2, which Phase 2 also wants |
 | D-6 | Phase 2 options O2, O3, O4 out of scope before 16 Dec; the freeze on `pi/` stays | in / out | out | O2 needs 10 to 16 CC h, a Pi copy replacement and lifting the freeze; it does not fit with P2-min |
-| D-7 | Pi return date, confirmed in writing; last day the Pi may be used | date | assume Sat 12 Dec as the last sitting day; confirm with the owner this week | a return before Sat 12 Dec loses sitting 2; the stated 19 Dec is UNVERIFIED |
+| D-7 | Pi return date, confirmed in writing; last day the Pi may be used | date | assume Sat 12 Dec as the last sitting day; confirm with the owner this week | a return before Sat 12 Dec loses sitting 2; the stated Fri 18 Dec is UNVERIFIED and the hand-back time that day is UNKNOWN |
 | D-8 | A room thermometer beside the board | yes / no | yes if one is at hand | without it, attributing the idle shift to ambient stays NOT TESTABLE |
 | D-9 | Writing reserve | 3 days (freeze Sun 13) / 2 days (freeze Mon 14) | 3 days | 2 days removes the retry slot; 3 days may be more than needed |
 | D-10 | Cut order if the email widens the scope | list | QW-4, then QW-3, then QI-5; keep QI-1 to QI-3 and the sitting | cutting the wrong block loses the answer to either question |
@@ -466,7 +466,7 @@ Method of estimate: size by analogy with earlier tools (the evaluation tool is 1
 
 1. The content of the professor's email, and whether the 2026-12-01 account of the meeting is exact (user-reported).
 2. The user's hours per day.
-3. The Pi loan end (19 Dec UNVERIFIED; no loan document in the repository, only "borrowed" without a date [PRG:236]).
+3. The Pi loan end (Fri 18 Dec per the user, first said 19 Dec, UNVERIFIED; no loan document in the repository, only "borrowed" without a date [PRG:236]).
 4. The Pi's state after weeks off: whether it boots, whether the sender copy matches the repository, whether time sync and the network chain work, whether a desktop or any browser is installed [P2P:52-53].
 5. Which Phase 2 gate is in force (G4), and whether D1 to D10 were answered orally.
 6. Whether the soft limit is 60 or 70 C on this board, whether it ever acted, and what the sysfs clock hides [R14:112].
