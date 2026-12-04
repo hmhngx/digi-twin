@@ -16,6 +16,7 @@ Today is Tuesday 2026-12-01. The Pi is OFF. The final deliverable is a written r
 8. Critical path: answers to D-1 to D-10 (Tue 1) -> pre-registration signed off (Wed 2) -> blind scorer frozen and hashed (Fri 4) -> Pi sitting (Sun 6) -> scored once (Mon 7) -> go/no-go (Tue 8) -> if Go: Phase 2 pre-registration (Wed 9), sitting (Thu 10), analysis (Fri 11), retry slot (Sat 12) -> analysis freeze (Sun 13) -> writing (Mon 14 to Wed 16).
 9. Phase 2 window (smallest useful version, section 4.3): earliest start Mon 7 Dec; latest Thu 10 Dec with a pre-built skeleton and one retry day (Wed 9 Dec if nothing is pre-built). The schedule uses Tue 8 Dec. The Pi return date is UNVERIFIED.
 10. Blocked on the professor's email: the report outline, whether Phase 2 appears in it, any new required analysis. Everything else proceeds.
+11. Added 2026-12-04: all ten decisions are recorded in section 8. The stated hours (D-3) leave no fallback day for the Sun 6 sitting and no 3 to 4.5 h block for a Phase 2 sitting on Thu 10 Dec; see 8.2.
 
 ## 1. How to read this note
 
@@ -512,4 +513,33 @@ Method of estimate: size by analogy with earlier tools (the evaluation tool is 1
 * **Tests**: `python -m pytest tests -q -p no:cacheprovider` run twice with this note present and untracked: exit code 0 both times; second run, with totals: 2527 passed, 20 skipped, 451 subtests passed in 125.52 s. No hash-pin test tripped.
 * **git status**: no tracked file changed (`git diff --stat` empty); this note is the only new file to be staged; none of the twelve untracked notes of the brief is staged.
 
-Amendments: none.
+## 8. Decisions recorded (added 2026-12-04, after the first commit)
+
+Recorded from the user's replies: D-1, D-4, D-5, D-6, D-9 and D-10 on 2026-12-01; D-2, D-3, D-7 and D-8 on 2026-12-04. Nothing in sections 1 to 7 was rewritten for them.
+
+### 8.1 The ten answers
+
+| # | Answer (as given) | Note |
+|---|---|---|
+| D-1 | (a) how far ahead; keep the 5th and 95th percentile addition | QI-1 keeps the 5th and 95th percentile of the signed miss per interval |
+| D-2 | (a) one combined Pi sitting | the date is the block named in D-3, Sun 6 Dec |
+| D-3 | "at most 2 h on weekdays and one 4 to 5 h block on Sun 6 Dec" | hours on Sat 5, Sat 12 and Sun 13 were not stated: UNKNOWN, counted as 0 below |
+| D-4 | none until the professor's email arrives; if it has not arrived by Fri 4 Dec, build the skeleton | whether the email had arrived on Fri 4 Dec is UNKNOWN to CC when this section is written; nothing is built under D-4 until the user says so |
+| D-5 | v0 and C1 unchanged | |
+| D-6 | out of scope | O2, O3 and O4 are out; the freeze on `pi/` stays |
+| D-7 | "Fri 18 Dec" | UNVERIFIED. Not stated: whether this is the last day of use or the hand-back day, the hand-back time, and whether it is confirmed in writing. Section 4.3 keeps Sat 12 Dec as the last sitting day; that is the plan's own choice and does not depend on this date |
+| D-8 | No | no room thermometer: the room reading is dropped from QW-1 and from the sitting; attributing the idle shift to ambient stays NOT TESTABLE |
+| D-9 | 3 days | writing Mon 14 to Wed 16 Dec; freeze Sun 13 Dec |
+| D-10 | as proposed | cut order QW-4, then QW-3, then QI-5; keep QI-1 to QI-3 and the sitting |
+
+### 8.2 What the answers change (my reading; section 5 is not rewritten)
+
+1. **The first three rows of section 5.1 were not started.** Pre-registration, the QI tool and the blind scorer waited for the answers; the last of them came on Fri 4 Dec, the day those rows were planned to finish.
+2. **The Sun 6 sitting still needs gate G2 first** (scorer, schedule and criteria frozen and hashed). G2 now needs the pre-registration, its sign-off, the scorer and its sign-off in about two days, with user sign-offs inside the 2 h weekday limit on Fri 4 and inside the start of the Sunday block (Sat 5 hours were not stated). The QI tool (10.5 CC h) is not a gate for the sitting and can move after it.
+3. **The sitting has no fallback day.** The fallbacks of section 5.1 were Sat 5 or Mon 7 evening; Mon 7 is a weekday (2 h at most) and Sat 5 was not stated. The block is 4 to 5 h at most, so the "up to 6 h if something has to be repeated" of section 3.5 is not available: the sitting plan must fit 5 h.
+4. **A Phase 2 sitting (3 to 4.5 h, section 4.1 T4, section 5.1 Thu 10 Dec) does not fit a 2 h weekday.** It needs a second block, for example Sat 12 Dec (then analysis on Sun 13 Dec and no retry slot) or Sun 13 Dec; neither was offered.
+5. **Writing review, Mon 14 to Wed 16 Dec:** section 5.1 plans 6 to 9 user hours; at 2 h a day the cap is 6 h. The "assumed 4 h per day" of section 5.3 is not available.
+6. **Hours, supply against demand** (arithmetic on the 5.5 figures). Supply from Fri 4 to Wed 16 Dec: 9 weekdays x 2 h plus the Sun 6 block = 22 to 23 h (Sat 5, Sat 12 and Sun 13 counted as 0). Demand still ahead: Phase 1 about 8 to 11 h (the 5.5 total less the 1 h of decisions already spent) plus writing 8 to 10 h = 16 to 21 h, which fits. With the smallest useful Phase 2 (6 to 9 h more) the demand is 22 to 30 h, which fits only at the very bottom of the range.
+7. These feed the go/no-go (section 4.2, Q6) and a re-plan of section 5.1. No row of section 5 was changed.
+
+Amendments: the Pi loan date was corrected in the commit after the first one (Fri 18 Dec, user-reported); section 8 and summary item 11 were added on 2026-12-04. No rule, threshold, card or citation of sections 1 to 7 was changed.
