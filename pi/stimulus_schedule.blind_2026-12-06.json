@@ -1,0 +1,118 @@
+{
+  "phases": [
+    {
+      "name": "open_idle",
+      "kind": "idle",
+      "level": 0,
+      "duration_s": 600
+    },
+    {
+      "name": "p01",
+      "kind": "cpu",
+      "level": 35,
+      "duration_s": 150
+    },
+    {
+      "name": "p02",
+      "kind": "cpu",
+      "level": 85,
+      "duration_s": 40
+    },
+    {
+      "name": "p03",
+      "kind": "cpu",
+      "level": 10,
+      "duration_s": 120
+    },
+    {
+      "name": "p04",
+      "kind": "cpu",
+      "level": 60,
+      "duration_s": 240
+    },
+    {
+      "name": "p05",
+      "kind": "cpu",
+      "level": 100,
+      "duration_s": 25
+    },
+    {
+      "name": "p06",
+      "kind": "idle",
+      "level": 0,
+      "duration_s": 90
+    },
+    {
+      "name": "p07",
+      "kind": "cpu",
+      "level": 20,
+      "duration_s": 200
+    },
+    {
+      "name": "p08",
+      "kind": "cpu",
+      "level": 70,
+      "duration_s": 60
+    },
+    {
+      "name": "p09",
+      "kind": "cpu",
+      "level": 45,
+      "duration_s": 180
+    },
+    {
+      "name": "p10",
+      "kind": "cpu",
+      "level": 95,
+      "duration_s": 120
+    },
+    {
+      "name": "p11",
+      "kind": "cpu",
+      "level": 5,
+      "duration_s": 60
+    },
+    {
+      "name": "p12",
+      "kind": "idle",
+      "level": 0,
+      "duration_s": 360
+    },
+    {
+      "name": "p13",
+      "kind": "cpu",
+      "level": 55,
+      "duration_s": 30
+    },
+    {
+      "name": "p14",
+      "kind": "cpu",
+      "level": 30,
+      "duration_s": 270
+    },
+    {
+      "name": "p15",
+      "kind": "cpu",
+      "level": 80,
+      "duration_s": 90
+    },
+    {
+      "name": "p16",
+      "kind": "idle",
+      "level": 0,
+      "duration_s": 300
+    },
+    {
+      "name": "hot_hold",
+      "kind": "cpu",
+      "level": 100,
+      "duration_s": 300
+    },
+    {
+      "name": "close_rest",
+      "kind": "idle",
+      "level": 0,
+      "duration_s": 600
+    }
+  ]
+}
