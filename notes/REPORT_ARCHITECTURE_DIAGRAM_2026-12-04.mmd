@@ -1,0 +1,81 @@
+%% Architecture of the as-built system, prepared 2026-12-04. Companion of notes/REPORT_SOURCE_MAP_2026-12-04.md.
+%% Rule: every box and every arrow carries an id of Part B of that note (B-C components, B-F flows, B-M fields,
+%% B-P protocol, B-S staleness, B-T tools), and each id has its file:line there. Nothing is drawn that Part B does not state.
+%% Solid arrow = stated by the code or note cited in Part B. Dashed arrow or dashed box = UNKNOWN (not confirmed).
+%% Direction facts: the Pi sends to the twin; no code path sends an instruction back (B-F10). The reply carries status fields only (B-M6).
+%% Not drawn on purpose: twin/failure_detector.py does not cover pi_0, it loops over the node ids only (B-S7).
+%% Not drawn on purpose: the model is not wired into twin/ or pi/; offline only (B-F12).
+
+flowchart LR
+
+  subgraph PI["Raspberry Pi 3 Model B Plus, Python 3.13.5 (B-C1, B-T1)"]
+    K["Kernel files read by the sender: /proc/stat, /proc/meminfo, thermal zone 0, cpu0 scaling_cur_freq (B-F1)"]
+    S["pi/pi_sender.py, standard library only, uses twin/pi_protocol.py (B-C2, B-C3, B-T3)"]
+    L["Local instruments run beside the sender, no network: reference logger, stimulus, per-process sampler, app and trial runners (B-C9)"]
+  end
+
+  subgraph LAP["Laptop, Windows 11, Python 3.12.10 (B-T1, B-T4)"]
+    R["twin/pi_receiver.py, uses twin/pi_protocol.py: validates, orders, de-duplicates by session and seq (B-C4, B-C3, B-F3, B-F4, B-P6)"]
+    LOG["JSONL run log in notes/_pi_runs, git-ignored (B-F7, B-C13)"]
+    M["twin/pi_staleness.py monitor, read-only, GET only (B-C8, B-S5)"]
+    MF["State file and transitions log in notes, git-ignored (B-S5, B-C13)"]
+    OFF["Offline tools, not part of the running twin: scripts/analyze_pi_run.py, scripts/ask_pi_twin.py which prints a verdict and writes nothing to Ditto (B-C11, B-F12)"]
+    V0["Frozen model v0 file, read by ask_pi_twin only (B-F12)"]
+    subgraph NODEPATH["Node path (B-C10)"]
+      P["twin/publisher.py: node_0 real host telemetry, node_1 to node_9 synthetic (B-C10, B-F11)"]
+      A["twin/aggregator.py (B-C10, B-F11)"]
+      FD["twin/failure_detector.py with twin/predictor.py, log-only prediction (B-C10, B-F11, B-S9)"]
+    end
+    FS["Local state file of the failure detector (B-F11)"]
+  end
+
+  subgraph MK["Minikube, Helm release opentwins, docker driver (B-C7, B-T4)"]
+    subgraph D["Eclipse Ditto, reached through a port-forward on the laptop (B-C6, B-T8)"]
+      PI0["Thing pi_0, Type PiType, features cpu_utilization, memory_utilization, cpu_temperature_c, cpu_frequency_khz and link; outside the rack tree (B-C5, B-M3, B-M7)"]
+      NT["Things node_0 to node_9, rack_0, rack_1, main_cluster (B-C10, B-F11)"]
+    end
+    MQ["Mosquitto (B-C7, B-F6)"]
+    TG["Telegraf: MQTT consumer, json_v2, flush every 10 s (B-C7, B-T6)"]
+    IN["InfluxDB v2.7.4 (B-C7, B-T5)"]
+    G["Grafana 12.3.0, dashboard.json with 4 panels: per-node CPU, per-rack CPU, cluster CPU, node table; none reads pi_0 (B-C7, B-C12, B-T5)"]
+    UNKV["Versions of Ditto, Mosquitto, Telegraf and the Helm chart: UNKNOWN (B-T9)"]
+  end
+
+  %% Pi side
+  K -->|"read each cycle (B-F1)"| S
+
+  %% Pi to laptop, one direction of data (B-F10)
+  S -->|"POST /v1/telemetry every 3.0 s by default, plain HTTP, bearer credential, JSON body of at most 8192 bytes (B-F2, B-P1, B-P2, B-P3, B-P5, B-M1, B-M2)"| R
+  S -->|"POST /v1/probe: clock probe t1 to t4, completed probes ride in later telemetry, at most 8 (B-F8, B-P8, B-P9, B-M5)"| R
+  R -->|"HTTP 200 reply with status fields only, no command (B-F3, B-M6, B-F10)"| S
+
+  %% Receiver to Ditto and to disk
+  R -->|"PATCH merge-patch on the features of pi_0, one per applied message, 3.0 s timeout, none under --dry-run (B-F5, B-M7, B-P12)"| PI0
+  R -->|"append one record per sample (B-F7)"| LOG
+
+  %% Staleness monitor
+  M -->|"GET pi_0, one per poll, 1.0 s by default, STALE when age exceeds 9 s (B-F9, B-S2, B-S3)"| PI0
+  M -->|"prints and logs state transitions (B-S5)"| MF
+
+  %% Node path
+  P -->|"PATCH node features (B-F11)"| NT
+  A -->|"GET node values, PATCH racks, then cluster from racks (B-F11)"| NT
+  FD -->|"GET node things (B-F11)"| NT
+  FD -->|"writes predicted values to a local file, no write to Ditto (B-F11, B-S9)"| FS
+
+  %% Offline path, read-only
+  LOG -->|"read-only (B-C11, B-F7)"| OFF
+  V0 -->|"read-only (B-F12)"| OFF
+
+  %% Platform path, stated for the node twins (README walkthrough of 2026-08-25)
+  NT -->|"Ditto Connectivity target connection to Mosquitto, recreated after a cluster restart (B-F6, B-T7)"| MQ
+  MQ -->|"topic opentwins (B-F6, B-T6)"| TG
+  TG -->|"measurement mqtt_consumer (B-F6)"| IN
+  IN -->|"Flux queries (B-F6, B-C12)"| G
+
+  %% UNKNOWN items, dashed
+  PI0 -.->|"UNKNOWN: do pi_0 events travel the same path to InfluxDB and Grafana? not checked (B-F6)"| MQ
+  UNKV -.->|"UNKNOWN versions (B-T9)"| D
+
+  classDef unknown stroke-dasharray: 5 5,stroke:#b00020,color:#b00020;
+  class UNKV unknown;
