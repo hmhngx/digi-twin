@@ -1,0 +1,27 @@
+# 11 References
+
+The citation style is not yet known; it waits for the professor's reply. Until then each entry gives the authors, the title, the venue and the year as the source map records them, the address, and how the entry was checked on 2026-12-04. No year is added where the source map has none. <!-- src: notes/REPORT_SKELETON_2026-12-08.md:315; MAP:292 -->
+
+[CITATION STYLE: pending]
+
+The verification status of each entry uses the source map's rule: <!-- src: MAP:292 -->
+
+- VERIFIED: a page was opened on 2026-12-04 and its title, authors and year match the entry. <!-- src: MAP:292 -->
+- VERIFIED-DOC: a documentation page with an organisation as author and no publication year; the page was opened and its title and publisher match. <!-- src: MAP:294 -->
+- VERIFIED via record: the publisher page showed a robot check; title, authors and year were matched on a different page that holds the record, named in the entry. <!-- src: MAP:295 -->
+- UNVERIFIED: not opened, or the opened page did not show all three. <!-- src: MAP:296 -->
+
+- E1. Leonardo Micelli, Sara Montagna. Human Digital Twin for Healthcare Applications: a White Label Digital Twin Implementation. GoodIT '25 (International Conference on Information Technology for Social Good), Antwerp, 2025, pp. 90-98. https://doi.org/10.1145/3748699.3749778. Status: VERIFIED (the ACM page and page 1 of the PDF). <!-- src: MAP:302 -->
+- E2. Julia Robles, Cristian Martín, Manuel Díaz. OpenTwins: An open-source framework for the development of next-gen compositional digital twins. Computers in Industry 152, 104007, 2023. https://doi.org/10.1016/j.compind.2023.104007. Status: VERIFIED via record (the University of Malaga repository page and the Crossref record). <!-- src: MAP:303 -->
+- E3. Werner Kritzinger, Matthias Karner, Georg Traar, Jan Henjes, Wilfried Sihn. Digital Twin in manufacturing: A categorical literature review and classification. IFAC-PapersOnLine 51(11), pp. 1016-1022, 2018. https://doi.org/10.1016/j.ifacol.2018.08.474. Status: VERIFIED via record (the Crossref record). <!-- src: MAP:304 -->
+- E4. Aidan Fuller, Zhong Fan, Charles Day, Chris Barlow. Digital Twin: Enabling Technologies, Challenges and Open Research. IEEE Access, 2020 (arXiv v5, last revised 18 Jun 2020). https://arxiv.org/abs/1911.01276. Status: VERIFIED (the arXiv page; volume and pages are not on that page and are not given here). <!-- src: MAP:305 -->
+- E5. Eclipse Ditto project. What is Eclipse Ditto? (documentation, overview). Year not shown (none on page, opened 2026-12-04). https://eclipse.dev/ditto/intro-overview.html. Status: VERIFIED-DOC. <!-- src: MAP:306 -->
+- E6. ERTIS Research group. OpenTwins project site and repository README. Year not shown (none on page, opened 2026-12-04). https://ertis-research.github.io/opentwins/ and https://github.com/ertis-research/opentwins. Status: VERIFIED-DOC. <!-- src: MAP:307 -->
+- E7. Raspberry Pi Ltd. Raspberry Pi computer hardware, section "Frequency management and thermal control". Year not shown (none on page, opened 2026-12-04). https://www.raspberrypi.com/documentation/computers/raspberry-pi.html. Status: VERIFIED-DOC. <!-- src: MAP:308 -->
+- E8. Raspberry Pi Ltd. config.txt documentation (`temp_soft_limit`). Year not shown (none on page, opened 2026-12-04). https://www.raspberrypi.com/documentation/computers/config_txt.html. Status: VERIFIED-DOC. <!-- src: MAP:309 -->
+- E9. Raspberry Pi Ltd. Raspberry Pi OS documentation, `vcgencmd get_throttled`. Year not shown (none on page, opened 2026-12-04). https://www.raspberrypi.com/documentation/computers/os.html. Status: VERIFIED-DOC. <!-- src: MAP:310 -->
+- E10. Abdallah Ghazal, Fazal Hameed, Elshafey Elshafey, Mohammad Awadallah, Alhasan Emam. Machine-Learning-Assisted Hybrid Cooling of a Raspberry Pi 5. arXiv:2611.32047, submitted November 2026 (day to be confirmed from the arXiv page) (preprint). https://arxiv.org/abs/2611.32047. Status: VERIFIED. Caveats: the board is a Raspberry Pi 5, not a 3 B+; the work is a preprint. <!-- src: MAP:311 -->
+- E11. K. Skadron, M. R. Stan, W. Huang, S. Velusamy, K. Sankaranarayanan, D. Tarjan. Temperature-Aware Microarchitecture. 30th International Symposium on Computer Architecture (ISCA), pp. 2-13, San Diego, June 2003. https://www.cs.virginia.edu/~skadron/Papers/hotspot_isca03.abstract.html. Status: VERIFIED (the author page, where authors are given as initials). <!-- src: MAP:312 -->
+- E12. Roberto Diversi, Andrea Bartolini, Luca Benini. Thermal Model Identification of Computing Nodes in High-Performance Computing Systems. IEEE Transactions on Industrial Electronics 67(9), pp. 7778-7788, 2020. https://doi.org/10.1109/TIE.2019.2945277. Status: VERIFIED via record (the Crossref record; the paper page itself was not opened). <!-- src: MAP:313 -->
+- E13. Rob J Hyndman, George Athanasopoulos. Forecasting: Principles and Practice, 3rd edition. OTexts (online book). Year not shown: the page shows "2012-2026" and "modified 03 December 2026", not the edition's year. https://otexts.com/fpp3/ (naive-forecast section: https://otexts.com/fpp3/toolbox.html#sec-simple-methods). Status: UNVERIFIED for the year. <!-- src: MAP:314 -->
+- E14. Raspberry Pi Ltd. Use-case-specific thermal performance of Raspberry Pi SBCs (white paper RP-010139). Year not established. https://pip-assets.raspberrypi.com/categories/685-app-notes-guides-whitepapers/documents/RP-010139-WP-1-Use-case-specific%20thermal%20performance%20of%20Raspberry%20Pi%20SBCs.pdf. Status: UNVERIFIED (not opened). <!-- src: MAP:315 -->
