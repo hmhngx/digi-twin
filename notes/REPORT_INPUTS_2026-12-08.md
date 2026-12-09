@@ -8,4 +8,4 @@
 5. Extra references for Section 3: yes.
 6. Chart of actual against predicted temperature: yes.
 7. When I write "CC" I mean Claude Code.
-8. I set out to build an Eclipse Ditto twin of a Raspberry Pi 3 B+ that receives the Pi’s readings through a laptop receiver, and to compare temperature models v0 and v1 with a hold-last baseline by evaluating their predictions of the Pi’s temperature 1 to 100 readings ahead using recorded sessions.
+8. I set out to build an Eclipse Ditto twin of a Raspberry Pi 3 B+ that receives the Pi's measured features through a laptop receiver, and to compare temperature models v0 and v1 with a hold-last reference by evaluating their predictions of the Pi's temperature 1 to 100 readings ahead using recorded sessions.
