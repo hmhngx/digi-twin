@@ -18,7 +18,7 @@ The plan for this part of the work, called Phase 1 in the project notes, include
 
 Terms. A reading is one temperature value, about 3 s apart. The interval is how many readings ahead a prediction looks. Hold-last predicts that the temperature stays at its value at the origin, the reading from which the prediction is made; it is the reference. MAE, the mean absolute error, is the mean of the absolute differences between prediction and actual temperature. The skill ratio is the MAE of a model divided by the MAE of hold-last. The oracle is a model given the CPU actually realised in the interval; it is descriptive only. The lean of a model is its bias, the mean of prediction minus actual temperature. The sensor step is 0.538 C. <!-- src: SYN:25; IRM:44 -->
 
-The overall question is Q-INTERVAL: how the error of the two temperature models, v0 and v1, depends on the prediction interval. Each research question below comes from one registered card, and each asks about what was measured. <!-- src: SYN:29; SYN:31-45 -->
+The overall question is Q-INTERVAL: how the error of the two temperature models, v0 and v1, depends on the prediction interval. Research questions RQ1 to RQ11 each come from one registered card and each asks about what was measured. One further descriptive question, which has no registered card, covers Section 8.1. <!-- src: SYN:29; SYN:31-45 -->
 
 - RQ1 (QI-1). Does a model overtake hold-last as the interval grows? <!-- src: SYN:35 -->
 - RQ2 (QI-2). Is the growth of a model's error with the interval mostly load-limited, measured by the gap between the model and its oracle? <!-- src: SYN:36 -->
