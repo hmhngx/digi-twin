@@ -10,7 +10,7 @@ No single purpose has been chosen for the twin. An earlier note lists candidate 
 
 ## 2.2 Main goal
 
-[NEEDS SOURCE] (the main goal of the work, in one sentence)
+I set out to build an Eclipse Ditto twin of a Raspberry Pi 3 B+ that receives the Pi’s readings through a laptop receiver, and to compare temperature models v0 and v1 with a hold-last baseline by evaluating their predictions of the Pi’s temperature 1 to 100 readings ahead using recorded sessions. <!-- src: notes/REPORT_INPUTS_2026-12-08.md:11 -->
 
 The plan for this part of the work, called Phase 1 in the project notes, included a tool on the laptop that applies the interval cards QI-1 to QI-5 to the existing logs; two fits on the laptop, QW-3 and QW-4; and one sitting with the Pi on Sun 6 Dec, the blind session. A card is a rule written and registered before the data it is applied to. <!-- src: PLAN:1; PLAN:11; FRZ:3 -->
 
