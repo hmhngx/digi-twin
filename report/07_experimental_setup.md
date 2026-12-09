@@ -24,7 +24,7 @@ First prediction run (run 1), 2026-10-30. A CPU load schedule of 29 phases and 1
 
 Application session (Monday), 2026-11-09, second attempt. A pre-registered schedule of 15 phases, 3720 s planned, ran programs and workloads: A1, ffmpeg encoding a generated test pattern, and A2, xz compressing random bytes, both real programs; A3, a Python script that allocates 150 MiB and touches every 4096th byte once a second, and A4, a Python script that hashes a buffer in a loop, both scripted workloads written for this session; and burn4, four busy-loop processes for the `full_load` phase. A first attempt was aborted and is not scored. Monday is out-of-sample for v0 and in-sample for v1. <!-- src: notes/PI_APPS_SESSION_RESULTS_2026-11-09.md:9-10,17-18; NVR:35 -->
 
-Saturday trial set, 14 Nov. In the evaluation it is out-of-sample for both models. What the trial set was run for: [NEEDS SOURCE]. <!-- src: NVR:36 -->
+Saturday trial set, 14 Nov. In the evaluation it is out-of-sample for both models. The Saturday trial set was ten controlled trials on the Pi, run on 14 November: each of the four programs of the Monday session twice, plus two idle controls, with a per-process logger running beside them. It was run to record how CPU, memory and temperature change as different programs run, and which program a temperature rise follows. <!-- src: NVR:36; notes/PI_PROC_TRIALS_RUNBOOK_2026-11-10.md:1,27; notes/PI_PROC_SAMPLER_DESIGN_2026-11-10.md:18,20 -->
 
 Blind session, Sun 2026-12-06. In this report a blind session is one whose models and schedule were fixed before its data existed; it is blind to the models and the schedule only, not to the analyst, who wrote the rules after three other sessions had been looked at. <!-- src: SYN:72; BRM:88; FRZ:3 -->
 
