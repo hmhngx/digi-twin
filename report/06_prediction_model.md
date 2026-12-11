@@ -2,7 +2,7 @@
 
 The prediction was evaluated offline only. Live operation and the Ditto path are not tested; the evaluation is a replay of recorded logs. In the blind session the receiver ran in dry run, with no Ditto request. Writing a prediction into Ditto is a design only. Section 6.4 gives the details. <!-- src: NVR:927; FRZ:41; PTD:3 -->
 
-Standing limits for this section. The work is exploratory, and neither model is validated. No p-values are computed. There is one board, one room and one sensor. The blind session is blind to the models and the schedule only. No electrical-draw measurement exists on this board. Every statement about data means "in these recorded sessions". <!-- src: SYN:3; VZERO:3; VONE:110; IRM:40; BRM:87; BRM:88 -->
+Standing limits for this section. The work is exploratory, and the models are not validated. No p-values are computed. There is one board, one room and one sensor. The blind session is blind to the models and the schedule only. No electrical-draw measurement exists on this board. Every statement about data means "in these recorded sessions". <!-- src: SYN:3; VZERO:3; VONE:110; IRM:40; BRM:87; BRM:88 -->
 
 ## 6.1 Parameters
 
