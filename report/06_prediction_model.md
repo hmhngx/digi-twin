@@ -29,7 +29,7 @@ Identification of v0. The freeze note records that tau and the plateau are not w
 
 ## 6.2 Data collection
 
-The data are the receiver logs of the recorded sessions of Section 7.2. The sender's interval is `DEFAULT_INTERVAL_SEC = 3.0`; in run 1 the readings were spaced 2995 to 3005 ms apart. <!-- src: PRR:98; IRM:35 -->
+The data of the recorded sessions of Section 7.2 are these files: for run 1 and for Monday, the receiver log and the phases file of the session; for the Saturday trial set, the logger file and its events file; for the blind session, the receiver, stimulus and logger files. The sender's interval is `DEFAULT_INTERVAL_SEC = 3.0`; in run 1 the readings were spaced 2995 to 3005 ms apart. <!-- src: IRM:18-23; BRM:12-14; PRR:98; IRM:35 -->
 
 Run 1, 2026-10-30. The receiver log held 762 sample records, all applied, in one session, with sequence numbers 0 to 761 contiguous, over a span of 2283.001 s. It held 762 temperature readings, from a first value of 48.312 C to a last of 50.464 C, with a minimum of 47.774 C and a maximum of 70.908 C, and 761 CPU readings from 0 to 100 percent; the first sample, seq 0, has no CPU reading. <!-- src: IRM:35; PRR:60-62; PRR:68-69; PRR:74 -->
 
