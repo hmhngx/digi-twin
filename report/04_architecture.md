@@ -44,7 +44,7 @@ Design decisions and trust boundaries. The Pi never talks to Ditto and never hol
 
 Where a design note and the code disagree (B-X1). An early design note of 2026-10-04 describes a transmitter `twin/pi_transmitter.py`, leaves the transport open (HTTP, MQTT or Bluetooth), and has the receiver import `patch_node` from the publisher. The code has `pi/pi_sender.py` and `twin/pi_receiver.py`, uses plain HTTP with a bearer credential, and calls `ditto()` and `enc()` from `twin/ditto_client.py`. The code follows the telemetry specification, which lists the corrections; the design note carries a header saying it is partly superseded. <!-- src: MAP:247 -->
 
-Where a code header and the record disagree (B-X2). The header of `pi/pi_sender.py` says it has not been run on the Pi yet. Later notes record live runs of 854 and 479 messages, in these recorded sessions. The header is stale: the sender has run. The file belongs to the frozen set and was not edited. <!-- src: MAP:248 -->
+Where a code header and the record disagree (B-X2). The header of `pi/pi_sender.py` says it has not been run on the Pi yet. Later notes record the live run of 2026-10-13 (854 messages) and the shakedown session of 2026-10-27 (479 messages), in these recorded sessions. The header is stale: the sender has run. The file belongs to the frozen set and was not edited. <!-- src: MAP:248; RUNS:1; RUNS:35-38; SES:11; SES:302 -->
 
 Where the README and the code disagree (B-X3). The README's repository map and topology list only the node path. The Pi files (`twin/pi_receiver.py`, `twin/pi_protocol.py`, `twin/pi_staleness.py`, `pi/`, `scripts/setup_pi_type.py`) exist and are not in the README, which is dated 2026-08-25 and 09-22. The code decides. <!-- src: MAP:249 -->
 
