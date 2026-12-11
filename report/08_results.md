@@ -115,7 +115,7 @@ Blind session (Sun 2026-12-06). The results file of the blind session gives each
 | 5 | 1273 | loses | [1.58 to 2.04] | loses | [0.97 to 1.13] | <!-- src: BRM:47 --> |
 | 100 | 1178 | no clear difference | [0.87 to 1.14] | loses | [1.06 to 1.32] | <!-- src: BRM:55 --> |
 
-Predictions written before the blind data existed. Each is reported as met, not met or NOT EVALUABLE; none is a pass or fail of the twin. The removed share is the part of a model's miss that the oracle removes. <!-- src: PRE:172; BRM:61; SYN:111 -->
+The full tables for 12 intervals of each of the four sessions are in Appendix A. <!-- src: SYN:96 --> Predictions written before the blind data existed. Each is reported as met, not met or NOT EVALUABLE; none is a pass or fail of the twin. The removed share is the part of a model's miss that the oracle removes. <!-- src: PRE:172; BRM:61; SYN:111 -->
 
 | Id | Prediction | Status | Values | Source line |
 |---|---|---|---|---|
