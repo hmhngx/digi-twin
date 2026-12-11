@@ -57,7 +57,7 @@ Offline replay of the staleness rule. The staleness rule of Section 5.3 was repl
 | Detection delay | 9.233 s; 9.033 to 9.933 s over ten poll phases (0 to 900 ms) | none | <!-- src: STM:41 --> |
 | Recovery (first fresh poll minus next message) | 0.614 s | none | <!-- src: STM:42 --> |
 
-Receiver logs of later sessions exist, but no note reports the analyzer's output for the logs of 2 Nov and 10 Nov. Any new number from them is a new measurement and needs its own pre-registered rule first. This is listed as future work (Section 9). <!-- src: MAP:272; MAP:276 -->
+Receiver logs of later sessions exist, but no note reports the analyzer's output for the logs of 2 Nov and 10 Nov. Any new number from them is a new measurement and needs its own pre-registered rule beforehand. This is listed as future work (Section 9). <!-- src: MAP:272; MAP:276 -->
 
 ## 8.2 Prediction accuracy
 
@@ -107,7 +107,7 @@ Saturday trial set (14 Nov): <!-- src: IRM:37 -->
 | 5 | 2593 | 4.244 (loses) | [3.68 to 5.05] | 1.822 (loses) | [1.65 to 2.07] | <!-- src: IRM:292 --> |
 | 100 | 2498 | 1.299 (loses) | [1.09 to 1.53] | 1.307 (loses) | [1.11 to 1.52] | <!-- src: IRM:300 --> |
 
-Blind session (Sun 2026-12-06). The results file of the blind session gives each model's class and the bootstrap range of its skill ratio, not the ratio itself, in its interval table. <!-- src: BRM:1; BRM:42 -->
+Blind session (Sun 2026-12-06). The results file of the blind session gives each model's class and the bootstrap range of its skill ratio, not the ratio itself, in its interval table. <!-- src: BRM:1; BRM:42 --> The full tables for 12 intervals of each of the four sessions are in Appendix A. <!-- src: SYN:96 -->
 
 | Readings ahead | n | v0 class | v0 range | v1 class | v1 range | Source line |
 |---|---|---|---|---|---|---|
@@ -115,7 +115,7 @@ Blind session (Sun 2026-12-06). The results file of the blind session gives each
 | 5 | 1273 | loses | [1.58 to 2.04] | loses | [0.97 to 1.13] | <!-- src: BRM:47 --> |
 | 100 | 1178 | no clear difference | [0.87 to 1.14] | loses | [1.06 to 1.32] | <!-- src: BRM:55 --> |
 
-The full tables for 12 intervals of each of the four sessions are in Appendix A. <!-- src: SYN:96 --> Predictions written before the blind data existed. Each is reported as met, not met or NOT EVALUABLE; none is a pass or fail of the twin. The removed share is the part of a model's miss that the oracle removes. <!-- src: PRE:172; BRM:61; SYN:111 -->
+Predictions written before the blind data existed. Each is reported as met, not met or NOT EVALUABLE; none is a pass or fail of the twin. The removed share is the part of a model's miss that the oracle removes. <!-- src: PRE:172; BRM:61; SYN:111 -->
 
 | Id | Prediction | Status | Values | Source line |
 |---|---|---|---|---|

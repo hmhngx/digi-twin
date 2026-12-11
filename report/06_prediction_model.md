@@ -71,7 +71,7 @@ The evaluation in Section 8 uses as v1 the C1 parameters of the candidate file. 
 
 Acceptance. The candidate file states that C1 was the winner and was adopted under the acceptance rule against v0. Its selection block reads "adopted: C1 is recommended as the v1 candidate", and each acceptance check (a, b and c) is marked as passed. The same file describes itself as a candidate only and not validated, and states that v1 is not wired into the ask tool, the twin, the receiver or the data store. <!-- src: notes/PI_MODEL_V1_CANDIDATE_2026-11-14.json:20280-20281; notes/PI_MODEL_V1_CANDIDATE_2026-11-14.json:20287-20309; notes/PI_MODEL_V1_CANDIDATE_2026-11-14.json:2 -->
 
-Run once. The v1 tool runs on the real data once. A re-run is allowed only after a bug is shown by a new failing test, and never to improve a number. <!-- src: VONE:118 -->
+Run once. The v1 tool runs on the real data once. A re-run is allowed only after a bug is shown by a new failing test, and "Never to improve a number." <!-- src: VONE:118 -->
 
 I did not read the code of the fitting tools line by line; this section follows the notes that describe them. This is listed as future work (Section 9). <!-- src: MAP:91 -->
 
