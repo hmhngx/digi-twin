@@ -1,6 +1,6 @@
 # 9 Limitations and Future Work
 
-This section gives the limits of the evidence (Section 9.1) and of the system as built (Section 9.2), and lists as future work what was not found, not measured or not tested (Section 9.3). A question of why a result is what it is appears only in Section 9.3, as an open question. <!-- src: notes/REPORT_SKELETON_2026-12-08.md:289; notes/REPORT_SKELETON_2026-12-08.md:348 -->
+This section gives the limits of the evidence (Section 9.1) and of the system as built (Section 9.2), and lists as future work what was not found, not measured or not tested (Section 9.3). A question of why a result is what it is appears only as an open question (Sections 8.4 and 9.3). <!-- src: notes/REPORT_SKELETON_2026-12-08.md:289; notes/REPORT_SKELETON_2026-12-08.md:348; report/08_results.md:191 -->
 
 ## 9.1 Limits of the evidence
 
@@ -47,7 +47,7 @@ Each item below was not found, not measured or not tested, and names the finding
 - Receiver logs of later sessions, of 2 November and 10 November, were not analysed for synchronization; any number from them needs its own rule, registered before that number is computed. This limits Section 8.1. <!-- src: MAP:272; MAP:276; notes/REPORT_SKELETON_2026-12-08.md:366 -->
 - The hop from Ditto through Mosquitto and Telegraf to InfluxDB was not measured, and whether `pi_0` events reach InfluxDB and Grafana is UNKNOWN. This limits the latency tables of Section 8.1. <!-- src: SES:323; MAP:176; notes/REPORT_SKELETON_2026-12-08.md:367 -->
 - No wired network condition was recorded; the Pi reached the laptop over a phone hotspot. This limits Section 7.1 and Section 8.1. <!-- src: SES:193; SPEC:277; notes/REPORT_SKELETON_2026-12-08.md:370 -->
-- Open question: why did the link time out in the outage of the dry run of 2026-10-12? Its cause is UNKNOWN. This limits the outage finding of Section 8.1. <!-- src: RUNS:1; RUNS:114; notes/REPORT_SKELETON_2026-12-08.md:369 -->
+- Open question: why did the link time out in the outage of the dry run of 2026-10-12? Its cause is UNKNOWN. User-reported, not on disk: the Pi's NetworkManager logged "link timed out" (a supplicant timeout) at 22:33:18Z and re-associated at 22:33:20Z. The log shows no messages from 22:32:54.3Z, about 24 s before the logged time of the link timeout. This limits the outage finding of Section 8.1. <!-- src: RUNS:1; RUNS:110; RUNS:112; RUNS:114; notes/REPORT_SKELETON_2026-12-08.md:369 -->
 
 ### Measurements and testbed
 
@@ -70,11 +70,12 @@ Each item below was not found, not measured or not tested, and names the finding
 - Why are QI-1 for v0, QI-2 for v0 and QI-5 for both models NOT DECIDABLE? This limits the interval-curve findings of Section 8.4. <!-- src: IRM:51; IRM:56; IRM:70-73; notes/REPORT_SKELETON_2026-12-08.md:362 -->
 - Why do both models lose to hold-last at one reading ahead in all four sessions, and why are the leave-one-session-out rules (a) and (b) not met? This limits the results at one reading ahead and QW-4 in Section 8.2. <!-- src: SYN:96; BRM:65; FRM:194-195; notes/REPORT_SKELETON_2026-12-08.md:364 -->
 - How much of the error is quantisation is NOT DECIDABLE: "the continuous truth is not observed". This limits every MAE and skill ratio in Sections 8.2 and 8.3. <!-- src: RDG:112; notes/REPORT_SKELETON_2026-12-08.md:365 -->
-- The explanations of differences between sessions that were registered before Phase 1 were not all tested. The idle-level item (QW-1) has a result. For one time constant for the whole curve and for a non-linear steady-state relation there is no registered result; for the effect of the clock and the soft limit the result is NOT EVALUABLE. For the three explanations without a result, the data they would need are holds at fixed CPU levels of at least 20 minutes; the plan for the diagnosis states that they need new data, and the blind schedule has no such hold. This limits Section 8.4. <!-- src: SYN:211-222; PLAN:271; notes/REPORT_SKELETON_2026-12-08.md:363 -->
+- The explanations of differences between sessions that were registered before Phase 1, each with its own rule in the error-diagnosis plan of 2026-11-20, were not all tested. The idle-level item (QW-1) has a result. For one time constant for the whole curve and for a non-linear steady-state relation there is no registered result; for the effect of the clock and the soft limit the result is NOT EVALUABLE. For the one time constant, the non-linear steady state and the clock effect, whose results are as stated above, the data they would need are holds at fixed CPU levels of at least 20 minutes; the plan for the diagnosis states that they need new data, and the blind schedule has no such hold. This limits Section 8.4. <!-- src: SYN:211-222; PLAN:271; notes/REPORT_SKELETON_2026-12-08.md:363 -->
 
 ### Software and documentation
 
 - The versions of Eclipse Ditto, Mosquitto, Telegraf and the Helm chart are UNKNOWN. This limits Section 5.4. <!-- src: MAP:240; notes/REPORT_SKELETON_2026-12-08.md:368 -->
+- The number of tests passing today is UNKNOWN: the last recorded count is of 2026-12-04, 2632 passed, 20 skipped and 451 subtests passed, and the suite was not re-run. This limits Section 5.4. <!-- src: FRZ:26; UPD:40; UPD:65 -->
 - Whether the live cluster holds exactly the Type and Thing of Section 4 is UNKNOWN: the cluster was not queried. The README of the repository does not describe the Pi path. This limits Section 4. <!-- src: MAP:67; MAP:249; MAP:351; notes/REPORT_SKELETON_2026-12-08.md:378 -->
 - The architecture diagram of Section 4 is not rendered: no Mermaid renderer is installed. This limits Section 4. <!-- src: MAP:66; notes/REPORT_SKELETON_2026-12-08.md:355; notes/REPORT_SKELETON_2026-12-08.md:355 -->
 - No chart of actual and predicted temperature traces exists in the repository; Section 8.3 gives numbers only. <!-- src: MAP:115; notes/REPORT_SKELETON_2026-12-08.md:372 -->

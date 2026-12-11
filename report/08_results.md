@@ -37,7 +37,7 @@ Latency in the shakedown session, in ms. The stages are defined in the telemetry
 
 The hop from Ditto through Mosquitto and Telegraf to InfluxDB is not measured by this pipeline. This is listed as future work (Section 9). <!-- src: SES:323 -->
 
-Latency in the live run of 2026-10-13, in ms. This run used the sender before its later fix. In 42 of 854 messages the sender stamped the send time 258 to 349 ms after reading the measurements; the other 812 were sent 1 to 2 ms after. The last row leaves out those 42 messages. <!-- src: RUNS:1; RUNS:57; RUNS:65 -->
+Latency in the live run of 2026-10-13, in ms. In 42 of 854 messages the sender stamped the send time 258 to 349 ms after reading the measurements; the other 812 were sent 1 to 2 ms after. The last row leaves out those 42 messages. <!-- src: RUNS:1; RUNS:57; RUNS:65 -->
 
 | Stage | n | min | p50 | p95 | p99 | max | Source line |
 |---|---|---|---|---|---|---|---|
@@ -47,7 +47,7 @@ Latency in the live run of 2026-10-13, in ms. This run used the sender before it
 | End to end, as the analyzer prints it | 3415 | 95.5 | 128.0 | 401.5 | 467.5 | 1141.5 | <!-- src: RUNS:62 --> |
 | End to end, without the 42 messages | 3248 | 95.5 | 127.0 | 168.5 | 231.5 | 1141.5 | <!-- src: RUNS:63 --> |
 
-The outage in the dry run of 2026-10-12. Sequence numbers 61 to 66 do not appear in the receiver log: 6 messages were missed, in a gap of 26.619 s, which is one silence episode. I reported, with no file to back it, that the Pi's NetworkManager logged "link timed out" at 22:33:18Z and re-associated at 22:33:20Z. Messages resumed in the same second that the Pi's Wi-Fi re-associated. The cause of the link timeout is UNKNOWN; this is listed as future work (Section 9). <!-- src: RUNS:1; RUNS:108; RUNS:110; RUNS:112; RUNS:114 -->
+The outage in the dry run of 2026-10-12. Sequence numbers 61 to 66 do not appear in the receiver log: 6 messages were missed, in a gap of 26.619 s, which is one silence episode. The cause of the outage is UNKNOWN; this is listed as future work (Section 9). <!-- src: RUNS:1; RUNS:108; RUNS:114 -->
 
 Offline replay of the staleness rule. The staleness rule of Section 5.3 was replayed on the two receiver logs of 2026-10-12 and 2026-10-13, with a simulated poll every 1.0 s; this is a replay, not a live monitor. The detection delay is the time at which the state is flagged `STALE` minus the time of the last message. <!-- src: STM:33; STM:35; STM:41; RUNS:1 -->
 
@@ -175,7 +175,7 @@ This section lists the findings in the registered labels. "k of 3" is a count of
 - QI-4. The first interval at which hold-last's MAE reaches one sensor step of 0.538 C is 2 readings in run 1, 3 in Monday and 7 in Saturday. <!-- src: IRM:64; IRM:66 -->
 - QI-5, "The miss depends on CPU level": NOT DECIDABLE for v0 and v1, with 0 of 0 counted intervals. "The miss depends on starting temperature": NOT DECIDABLE for v0, same ranking at 2 of 12 counted intervals, and for v1, at 5 of 12. <!-- src: IRM:68; IRM:70-73 -->
 - QW-1, the resting temperature. The opening idle level of the blind session was 51.268 C over 180 readings; the settle range of its last 300 s was 1.614 C, against the registered check of at most 1.076 C; the session is labelled "not settled" and was still scored, as registered. The range of the four idle levels was 3.945 C; class CONSISTENT WITH. Attributing any shift to ambient is NOT TESTABLE: no room reading exists. <!-- src: BRM:16; BRM:73-74; PRE:153; BRM:77 -->
-- QW-2, throttling on the hot hold. Of 221 hardware rows in the span, 67 were at or above 61 C, and all 67 showed the soft limit: soft limit engaged. The effect of the clock on the miss is NOT EVALUABLE. How many of the 67 rows meet each part of the rule is not reported. <!-- src: BRM:81-83; SYN:160 -->
+- QW-2, throttling on the hot hold. Its rows are the logger's hardware rows of the whole scored span, one every 15 s: 221 rows, of which 67 were at or above 61 C, and all 67 showed the soft limit: soft limit engaged. The effect of the clock on the miss is NOT EVALUABLE. How many of the 67 rows meet each part of the rule is not reported. <!-- src: BRM:81-83; SYN:160; PRE:158; PRE:184 -->
 - QW-3, stability across sessions of the per-session fits. <!-- src: FRM:180 -->
 
 | Pair of sessions | Best taus (s) | Ratio larger / smaller | Tau part | Difference of a (C) | a part | Source line |
@@ -184,7 +184,7 @@ This section lists the findings in the registered labels. "k of 3" is a count of
 | run 1 and Saturday | 30 and 60 | 2.000 | NOT DECIDABLE | 3.337 | not stable | <!-- src: FRM:183 --> |
 | Monday and Saturday | 45 and 60 | 1.333 | stable | 4.977 | not stable | <!-- src: FRM:184 --> |
 
-Overall structure: not stable, with 2 of 6 parts stable, 3 not stable and 1 not decidable. The slope b by session, with no rule: run 1 0.18223, Monday 0.21978, Saturday 0.31725. The prediction written before the data, that a would be "not stable" for at least one pair of sessions, was met. <!-- src: FRM:186; FRM:188; FRM:190 -->
+Overall structure: not stable, with 2 of 6 parts stable, 3 not stable and 1 not decidable. The slope b by session, with no rule: run 1 0.18223, Monday 0.21978, Saturday 0.31725. The prediction written before the fit and after the three earlier sessions had been looked at, that a would be "not stable" for at least one pair of sessions, was met. <!-- src: FRM:186; FRM:188; FRM:190; PRE:3; PRE:99 -->
 
 What these results cannot show, in the words of the results files: "One board, one room, one sensor with a 0.538 C step. A generator of the same kind as run 1; no new program." "Blind to the models and to the schedule only: the rules were written after three other sessions had been looked at." "The oracle variants use information not available at prediction time and are descriptive only." For the per-session fits: "The scheme is held out by construction, not blind: the grid, the form and the metrics were chosen after all three sessions were seen." <!-- src: BRM:87-89; FRM:274 -->
 
