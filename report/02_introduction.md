@@ -12,7 +12,7 @@ No single purpose has been chosen for the twin. An earlier note lists candidate 
 
 I set out to build an Eclipse Ditto twin of a Raspberry Pi 3 B+ that receives the Pi's measured features through a laptop receiver, and to compare temperature models v0 and v1 with a hold-last reference by evaluating their predictions of the Pi's temperature 1 to 100 readings ahead using recorded sessions. <!-- src: notes/REPORT_INPUTS_2026-12-08.md:11 -->
 
-The plan for this part of the work, called Phase 1 in the project notes, included a tool on the laptop that applies the interval cards QI-1 to QI-5 to the existing logs; two fits on the laptop, QW-3 and QW-4; and one sitting with the Pi on Sun 6 Dec, the blind session. A card is a rule written and registered before the data it is applied to. <!-- src: PLAN:1; PLAN:11; FRZ:3 -->
+The plan for this part of the work, called Phase 1 in the project notes, included a tool on the laptop that applies the interval cards QI-1 to QI-5 to the existing logs; two fits on the laptop, QW-3 and QW-4; and one sitting with the Pi on Sun 6 Dec, the blind session. A card is a rule registered in a committed note. For the blind session the rules were frozen before any data of the session existed; the data of the three earlier sessions had already been recorded and looked at. <!-- src: PLAN:1; PLAN:11; FRZ:3; FRM:274; IRM:31; BRM:88 -->
 
 ## 2.3 Research questions
 
@@ -21,7 +21,7 @@ Terms. A reading is one temperature value, about 3 s apart. The interval is how 
 The overall question is Q-INTERVAL: how the error of the two temperature models, v0 and v1, depends on the prediction interval. Research questions RQ1 to RQ11 each come from one registered card and each asks about what was measured. One further descriptive question, which has no registered card, covers Section 8.1. <!-- src: SYN:29; SYN:31-45 -->
 
 - RQ1 (QI-1). Does a model overtake hold-last as the interval grows? <!-- src: SYN:35 -->
-- RQ2 (QI-2). Is the growth of a model's error with the interval mostly load-limited, measured by the gap between the model and its oracle? <!-- src: SYN:36 -->
+- RQ2 (QI-2). Is the growth of a model's error with the interval mostly load-limited, measured by the gap between the model and its oracle? The labels name a comparison between error measures, not a cause. <!-- src: SYN:36; IRM:54; IRM:56-57; PRE:42; PRE:45; PRE:64 -->
 - RQ3 (QI-3). Does the lean of a model have the same sign in all sessions? <!-- src: SYN:37 -->
 - RQ4 (QI-4). At which interval does hold-last's MAE reach one sensor step? <!-- src: SYN:38; IRM:64 -->
 - RQ5 (QI-5). Does the miss of a model depend on the CPU level or on the starting temperature? <!-- src: SYN:39 -->
@@ -42,5 +42,5 @@ This work contributes: <!-- src: MAP:48 -->
 
 - The Pi path of the twin: a sender on the Pi that measures four features and sends them over HTTP; a protocol module shared by sender and receiver; a receiver on the laptop that validates, orders and de-duplicates messages and writes them into the Ditto Thing `pi_0`, created from the Type `PiType`; and a read-only staleness monitor. <!-- src: MAP:154; MAP:155; MAP:156; MAP:157; MAP:160 -->
 - The temperature models v0, which is frozen, and v1, which is a candidate only; and an offline question tool on the laptop that reads a receiver log and the frozen v0 and writes nothing to Ditto. <!-- src: scripts/ask_pi_twin.py:3-5; VZERO:1; VZERO:3; notes/PI_MODEL_V1_CANDIDATE_2026-11-14.json:2; MAP:182 -->
-- The registered tools and checks: rules registered before the data they are applied to; three tools with their tests, for the interval cards, for the blind session and for the per-session fits; a scorer, schedule, criteria and runbook for the blind session, tested and hashed before the sitting; and a rule that each tool runs once on the real inputs. <!-- src: SYN:51-53; FRZ:3; PRE:213 -->
+- The registered tools and checks: rules registered in a committed note, before the data existed for the blind session only; three tools with their tests, for the interval cards, for the blind session and for the per-session fits; a scorer, schedule, criteria and runbook for the blind session, tested and hashed before the sitting; and a rule that each tool runs once on the real inputs. <!-- src: SYN:51-53; FRZ:3; PRE:213; IRM:31; BRM:88 -->
 - The recorded results of Section 8, including the result at one reading ahead: both v0 and v1 lose to hold-last in each of the four scored sessions. <!-- src: SYN:96; IRM:91; IRM:197; IRM:289; BRM:44 -->
