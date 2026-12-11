@@ -1,6 +1,6 @@
 # 8 Results and Discussion
 
-Standing limits for this section. The work is exploratory. No p-values are computed. There is one board, one room and one sensor, with a step of 0.538 C. The blind session is blind to the models and the schedule only, not to the analyst. No electrical-draw measurement exists on this board. Every statement about data means "in these recorded sessions". This section reports labels and copied numbers; it gives no reason for any result. <!-- src: SYN:3; IRM:40; BRM:3; BRM:87; BRM:88 -->
+Standing limits for this section. The work is exploratory. No p-values are computed. There is one board, one room and one sensor, with a step of 0.538 C. The blind session is blind to the models and the schedule only, not to the analyst. No electrical-draw measurement exists on this board. The models are not validated. The prediction was evaluated offline only, as a replay of recorded logs. Every statement about data means "in these recorded sessions". This section reports labels and copied numbers; it gives no reason for any result. <!-- src: SYN:3; IRM:40; BRM:3; BRM:87; BRM:88; VZERO:3; VONE:110; notes/PI_MODEL_V1_CANDIDATE_2026-11-14.json:2; NVR:927 -->
 
 ## 8.1 Synchronization performance
 
