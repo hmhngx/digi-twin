@@ -34,7 +34,7 @@ The overall question is Q-INTERVAL: how the error of the two temperature models,
 
 A descriptive question for Section 8.1. This question has no registered card: of the messages the sender sent, how many did the receiver apply, how many were missed, and how long did a message take from the Pi to the Ditto acknowledgement? <!-- src: SES:302; SES:304; SES:305; SES:317; RUNS:35; RUNS:38; RUNS:39; RUNS:40; RUNS:62 -->
 
-The plan also named a second question, Q-WHY, about why the models miss. It is not one of the research questions above: it is open and is listed as future work (Section 9.3). <!-- src: SYN:29; PLAN:193; report/09_limitations_future_work.md:67 -->
+The plan also named a second question, Q-WHY, about why the models miss. It is not one of the research questions above: it is open and is listed as future work (Section 9.3). <!-- src: SYN:29; PLAN:193; notes/REPORT_SKELETON_2026-12-08.md:348; notes/REPORT_SKELETON_2026-12-08.md:352 -->
 
 ## 2.4 Contributions
 
