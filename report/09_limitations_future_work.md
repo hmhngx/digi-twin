@@ -1,6 +1,6 @@
 # 9 Limitations and Future Work
 
-This section gives the limits of the evidence (Section 9.1) and of the system as built (Section 9.2), and lists as future work what was not found, not measured or not tested (Section 9.3). A question of why a result is what it is appears only as an open question (Sections 8.4 and 9.3). <!-- src: notes/REPORT_SKELETON_2026-12-08.md:289; notes/REPORT_SKELETON_2026-12-08.md:348; report/08_results.md:191 -->
+This section gives the limits of the evidence (Section 9.1) and of the system as built (Section 9.2), and lists as future work what was not found, not measured or not tested (Section 9.3). A question of why a result is what it is appears only as an open question (Sections 8.4 and 9.3). <!-- src: notes/REPORT_SKELETON_2026-12-08.md:289; notes/REPORT_SKELETON_2026-12-08.md:348 -->
 
 ## 9.1 Limits of the evidence
 
@@ -26,7 +26,7 @@ Testbed. The facts of the room, the case and the kit in Section 7.1 are my state
 
 The temperature model is not part of the running twin. It runs only in an offline question tool on the laptop, which reads a receiver log and the frozen v0 and writes nothing to Ditto; no file in `twin/` or `pi/` refers to the model files. Writing a prediction into Ditto is a design only: nothing was written to Ditto, and the writer script described in that design does not exist. <!-- src: scripts/ask_pi_twin.py:3-5; MAP:182; MAP:92; PTD:3 -->
 
-The staleness monitor states its own limits. A stopped Pi and a dead receiver look the same. One stale feature among fresh ones cannot be seen: Ditto holds no per-feature timestamp. It cannot verify that all four values come from the current session. Its worst-case flag latency is arithmetic, not measured. The working definition of "synchronized" in Section 5.3 carries the same limits. <!-- src: twin/pi_staleness.py:40-48; report/05_implementation.md:60; notes/REPORT_INPUTS_2026-12-08.md:7 -->
+The staleness monitor states its own limits. A stopped Pi and a dead receiver look the same. One stale feature among fresh ones cannot be seen: Ditto holds no per-feature timestamp. It cannot verify that all four values come from the current session. Its worst-case flag latency is arithmetic, not measured. The working definition of "synchronized" in Section 5.3 carries the same limits. <!-- src: twin/pi_staleness.py:40-48; twin/pi_staleness.py:30-37; MAP:219-220; twin/pi_staleness.py:42-46; twin/pi_staleness.py:50-51; MAP:225; notes/REPORT_INPUTS_2026-12-08.md:7 -->
 
 The link from the Pi to the laptop is plain HTTP without TLS: the bearer credential and every measurement are visible to anyone on the same network. The credential shows that the sender knows the shared secret; it does not authenticate the Pi hardware. <!-- src: SPEC:230; SPEC:235 -->
 

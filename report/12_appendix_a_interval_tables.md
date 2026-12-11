@@ -1,10 +1,10 @@
 # Appendix A Interval tables of the four scored sessions
 
-This appendix gives one table per session for the four scored sessions, at 12 intervals each: 1, 2, 3, 5, 7, 10, 15, 20, 30, 50, 70 and 100 readings ahead. The terms of Section 7.3 apply: reading, interval, hold-last, MAE, skill ratio, the classes beats, loses and no clear difference, and the bootstrap range. Each table gives the number of origins n, the MAE of hold-last and of each model in C, the class of each model, and the bootstrap range of the ratio; the tables of run 1, Monday and the Saturday trial set also give the skill ratio of each model. In the words of the results file: "skill ratio = MAE of the model over MAE of hold-last; the bracket is the bootstrap range of the ratio." For intervals of 20 readings or more an origin's window crosses blocks, and the bootstrap range is too narrow. The sources of the rows are the result notes of Section 8.2; a row is copied from one line. <!-- src: SYN:96; PRE:43; IRM:81; IRM:87; IRM:40; BRM:40; BRM:58; report/08_results.md:64; report/08_results.md:84 -->
+This appendix gives one table per session for the four scored sessions, at 12 intervals each: 1, 2, 3, 5, 7, 10, 15, 20, 30, 50, 70 and 100 readings ahead. The terms of Section 7.3 apply: reading, interval, hold-last, MAE, skill ratio, the classes beats, loses and no clear difference, and the bootstrap range. Each table gives the number of origins n, the MAE of hold-last and of each model in C, the class of each model, and the bootstrap range of the ratio; the tables of run 1, Monday and the Saturday trial set also give the skill ratio of each model. In the words of the results file: "skill ratio = MAE of the model over MAE of hold-last; the bracket is the bootstrap range of the ratio." For intervals of 20 readings or more an origin's window crosses blocks, and the bootstrap range is too narrow. The sources of the rows are the result notes of Section 8.2; a row is copied from one line. <!-- src: SYN:96; PRE:43; IRM:81; IRM:87; IRM:40; BRM:40; BRM:58; SYN:25; IRM:39; IRM:89; IRM:91; IRM:94; IRM:102 -->
 
 ## A.1 Run 1
 
-The table below is the interval table of the first prediction run (run 1), 2026-10-30. <!-- src: IRM:83; report/07_experimental_setup.md:27 -->
+The table below is the interval table of the first prediction run (run 1), 2026-10-30. <!-- src: IRM:83; MAP:103; PRR:60; PRR:83-84; VZERO:44; MAP:88; NVR:34 -->
 
 | Readings ahead | n | hold-last MAE | v0 MAE | v0 ratio (class) | v0 range | v1 MAE | v1 ratio (class) | v1 range | bootstrap note | Source line |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -23,7 +23,7 @@ The table below is the interval table of the first prediction run (run 1), 2026-
 
 ## A.2 Monday
 
-The table below is the interval table of the application session (Monday), 2026-11-09, second attempt. <!-- src: IRM:189; report/07_experimental_setup.md:29 -->
+The table below is the interval table of the application session (Monday), 2026-11-09, second attempt. <!-- src: IRM:189; notes/PI_APPS_SESSION_RESULTS_2026-11-09.md:9-10,17-18; NVR:35 -->
 
 | Readings ahead | n | hold-last MAE | v0 MAE | v0 ratio (class) | v0 range | v1 MAE | v1 ratio (class) | v1 range | bootstrap note | Source line |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -42,7 +42,7 @@ The table below is the interval table of the application session (Monday), 2026-
 
 ## A.3 Saturday trial set
 
-The table below is the interval table of the Saturday trial set, 14 Nov. <!-- src: IRM:281; report/07_experimental_setup.md:31 -->
+The table below is the interval table of the Saturday trial set, 14 Nov. <!-- src: IRM:281; NVR:36; notes/PI_PROC_TRIALS_RUNBOOK_2026-11-10.md:1,27; notes/PI_PROC_SAMPLER_DESIGN_2026-11-10.md:18,20; notes/PI_PROC_TRIALS_RUN_TIMES_2026-12-08.md:28; notes/PI_PROC_TRIALS_RUN_TIMES_2026-12-08.md:35-36 -->
 
 | Readings ahead | n | hold-last MAE | v0 MAE | v0 ratio (class) | v0 range | v1 MAE | v1 ratio (class) | v1 range | bootstrap note | Source line |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -61,7 +61,7 @@ The table below is the interval table of the Saturday trial set, 14 Nov. <!-- sr
 
 ## A.4 Blind session
 
-The table below is the interval table of the blind session, Sun 2026-12-06. The results file of the blind session gives each model's class and the bootstrap range of its skill ratio, not the ratio itself, in its interval table. The removed share is the part of a model's miss that the oracle removes. <!-- src: BRM:1; BRM:40; BRM:42; report/07_experimental_setup.md:33; SYN:111; report/08_results.md:118 -->
+The table below is the interval table of the blind session, Sun 2026-12-06. The results file of the blind session gives each model's class and the bootstrap range of its skill ratio, not the ratio itself, in its interval table. The removed share is the part of a model's miss that the oracle removes. <!-- src: BRM:1; BRM:40; BRM:42; SYN:72; BRM:88; FRZ:3; SYN:111; PRE:172; BRM:61 -->
 
 | Readings ahead | n | hold-last MAE | v0 MAE (class) [bootstrap ratio range] | v1 MAE (class) [bootstrap ratio range] | v0 removed share | v1 removed share | Source line |
 |---|---|---|---|---|---|---|---|
